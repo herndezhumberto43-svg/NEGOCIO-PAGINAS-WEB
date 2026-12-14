@@ -1,6 +1,6 @@
 # Guiones para voz · 55 videos de TikTok
 
-Cada video trae música y efectos. Graba tu voz leyendo el diálogo; los tiempos dicen en qué segundo empieza cada parte para que coincida con lo que se ve en pantalla.
+Los videos traen solo efectos de sonido, sin música. Graba tu voz leyendo el diálogo; los tiempos dicen en qué segundo empieza cada parte para que coincida con lo que se ve en pantalla.
 
 **Cómo ponerle tu voz en TikTok:** sube el video → toca **Voz en off** (el micrófono) → graba leyendo el guion → baja un poco el volumen del sonido original si hace falta.
 

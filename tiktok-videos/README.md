@@ -1,10 +1,11 @@
 # Videos de TikTok · Wagner Web
 
-55 videos verticales (1080×1920, 30 fps) con música y efectos de sonido, listos para subir. Están en `out/`.
+55 videos verticales (1080×1920, 30 fps) con efectos de sonido (sin música, para que pongas tu voz o un sonido de TikTok), listos para subir. Están en `out/`.
 
+- **Solo los diálogos:** `DIALOGOS.md`.
 - **Guiones para voz, descripción y hashtags:** `GUIONES.md` (todos juntos) o `guiones/<video>.txt` (uno por video). Cada línea trae el segundo en que empieza, para que tu voz coincida con lo que se ve.
 - **Para ponerle tu voz en TikTok:** sube el video → **Voz en off** (el micrófono) → graba leyendo el guion.
-- **Música y efectos:** son originales, sintetizados con `scripts/sonidos.py`, así que no tienen derechos de autor de terceros.
+- **Efectos de sonido:** originales, sintetizados con `scripts/sonidos.py` (sin derechos de terceros). El script también genera 8 pistas de música, que ya no se usan en los videos.
 
 ## Cómo está hecho
 

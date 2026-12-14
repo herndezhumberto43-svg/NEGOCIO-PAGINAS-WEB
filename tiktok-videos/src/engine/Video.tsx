@@ -1,6 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { Audio } from "@remotion/media";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming, springTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
@@ -38,8 +37,6 @@ const Handle: React.FC<{ t: Theme }> = ({ t }) => (
 
 export const Video: React.FC<{ spec: VideoSpec }> = ({ spec }) => {
   const t = THEMES[spec.theme];
-  const { durationInFrames } = useVideoConfig();
-  const music = spec.music ?? t.music;
   return (
     <ThemeCtx.Provider value={t}>
       <AbsoluteFill style={{ background: t.bg, color: t.fg, fontFamily: t.body }}>
@@ -64,11 +61,6 @@ export const Video: React.FC<{ spec: VideoSpec }> = ({ spec }) => {
         </TransitionSeries>
         <Handle t={t} />
         <Progress t={t} />
-        <Audio
-          src={staticFile(`audio/musica-${music}.mp3`)}
-          loop
-          volume={(f) => interpolate(f, [0, 15, durationInFrames - 30, durationInFrames], [0, 0.32, 0.32, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
-        />
         {spec.scenes.slice(1).map((_, i) => {
           const at = spec.scenes.slice(0, i + 1).reduce((a, s) => a + sceneFrames(s) - TRANS, 0);
           return <Sfx key={i} name="whoosh" at={at} vol={0.18} />;

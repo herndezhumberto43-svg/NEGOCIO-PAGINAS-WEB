@@ -14,7 +14,7 @@ const frames = (s) => Math.max(MIN[s.type] ?? 90, Math.round((s.say.trim().split
 const ts = (f) => { const s = Math.round(f / FPS); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 mkdirSync("guiones", { recursive: true });
-let md = "# Guiones para voz · 55 videos de TikTok\n\nCada video trae música y efectos. Graba tu voz leyendo el diálogo; los tiempos dicen en qué segundo empieza cada parte para que coincida con lo que se ve en pantalla.\n\n**Cómo ponerle tu voz en TikTok:** sube el video → toca **Voz en off** (el micrófono) → graba leyendo el guion → baja un poco el volumen del sonido original si hace falta.\n\n";
+let md = "# Guiones para voz · 55 videos de TikTok\n\nLos videos traen solo efectos de sonido, sin música. Graba tu voz leyendo el diálogo; los tiempos dicen en qué segundo empieza cada parte para que coincida con lo que se ve en pantalla.\n\n**Cómo ponerle tu voz en TikTok:** sube el video → toca **Voz en off** (el micrófono) → graba leyendo el guion → baja un poco el volumen del sonido original si hace falta.\n\n";
 for (const v of VIDEOS) {
   let start = 0;
   const lines = v.scenes.map((s) => { const l = `[${ts(start)}] ${s.say}`; start += frames(s) - TRANS; return l; });
@@ -24,4 +24,13 @@ for (const v of VIDEOS) {
   md += `---\n\n## ${v.id} · ${v.title} · ${ts(total)}\n\n**Diálogo:**\n\n${lines.map((l) => `- ${l}`).join("\n")}\n\n**Descripción:** ${v.caption}\n\n**Hashtags:** ${v.tags}\n\n`;
 }
 writeFileSync("GUIONES.md", md);
+
+// Solo los diálogos, para leerlos al grabar.
+let dl = "# Diálogos para grabar tu voz\n\nUn bloque por video. El número entre corchetes es el segundo del video en que empieza cada frase.\n\n";
+for (const v of VIDEOS) {
+  let start = 0;
+  const lines = v.scenes.map((s) => { const l = `[${ts(start)}] ${s.say}`; start += frames(s) - TRANS; return l; });
+  dl += `## ${v.id.slice(0, 2)} · ${v.title}\n\n${lines.join("  \n")}\n\n`;
+}
+writeFileSync("DIALOGOS.md", dl);
 console.log("ok", VIDEOS.length, "guiones");
