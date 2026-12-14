@@ -1,30 +1,32 @@
 # Videos de TikTok · Wagner Web
 
-Cinco videos verticales (1080×1920, 30 fps), listos para subir. Están en `out/`.
+55 videos verticales (1080×1920, 30 fps) con música y efectos de sonido, listos para subir. Están en `out/`.
 
-**Los videos no traen audio a propósito.** Al subirlos, toca "Agregar sonido" en TikTok y elige un sonido en tendencia con el volumen bajo: así TikTok los muestra a más gente que con música puesta desde fuera.
+- **Guiones para voz, descripción y hashtags:** `GUIONES.md` (todos juntos) o `guiones/<video>.txt` (uno por video). Cada línea trae el segundo en que empieza, para que tu voz coincida con lo que se ve.
+- **Para ponerle tu voz en TikTok:** sube el video → **Voz en off** (el micrófono) → graba leyendo el guion.
+- **Música y efectos:** son originales, sintetizados con `scripts/sonidos.py`, así que no tienen derechos de autor de terceros.
 
-| Video | Duración | Descripción para pegar en TikTok | Hashtags |
-| --- | --- | --- | --- |
-| `01-Presentacion.mp4` | 18 s | ¿Tu negocio sale en Google? 👀 Hago páginas web para negocios de todo México. Comenta PÁGINA y te digo cuánto cuesta la tuya. | #paginasweb #emprendedores #negociospequeños #marketingdigital #mexico #fyp |
-| `02-Precios.mp4` | 23 s | Precios claros, sin letras chiquitas. ¿Otro presupuesto? Dime cuánto puedes invertir y lo ajustamos 💬 | #paginaweb #preciosclaros #pymes #emprendedores #negociopropio #parati |
-| `03-Estetica.mp4` | 22 s | Así queda la página de una estética: la clienta agenda su cita y te llega por WhatsApp 💅 ¿Quieres una así? Comenta CITA. | #estetica #barberia #salondebelleza #uñas #paginaweb #emprendedoras |
-| `04-Mitos.mp4` | 18 s | 3 mentiras que te dijeron sobre tener página web. ¿Cuál creías tú? 👇 | #mitos #emprendedores #marketingdigital #negocioslocales #aprendeentiktok |
-| `05-GoogleMaps.mp4` | 20 s | Si no sales en el mapa, tus clientes se van con otro 📍 Comenta MAPA y te ayudo. | #googlemaps #negocioslocales #tipsdenegocio #clientes #emprendedores |
+## Cómo está hecho
 
-Orden sugerido: 01, 02, 03, 04 y 05, uno por día, entre 12 y 2 pm o entre 7 y 10 pm.
+| Carpeta | Qué hay |
+| --- | --- |
+| `src/data/` | Los 55 videos: escenas, textos y diálogo de cada uno. Aquí se cambian textos o se agregan videos. |
+| `src/engine/themes.ts` | 35 estilos visuales por tipo de negocio (dental, pizarrón, solar, agua, vivero, taquería, gimnasio, abogado…). |
+| `src/engine/scenes.tsx` | 21 tipos de escena: chat de WhatsApp, búsqueda en Google, página de ejemplo en celular, agenda, panel, mapa, ticket, quiz, notificaciones, antes/después, precios, pasos… |
+| `src/engine/deco.tsx` | Fondos animados de cada estilo (burbujas, hojas, sol, papel picado, confeti, radar…). |
+| `public/` | Capturas de los proyectos reales, letras y sonidos. |
 
-## Cambiar o crear videos
+La duración de cada escena se calcula con su diálogo (unas 2.5 palabras por segundo), así que el video siempre dura lo que tarda en leerse.
+
+## Comandos
 
 ```bash
 npm i
-npx remotion studio      # vista previa en el navegador
-npx remotion render 02-Precios out/02-Precios.mp4
+npx remotion studio                  # vista previa en el navegador
+node scripts/exportar.mjs            # exporta los 55 videos a out/
+node scripts/exportar.mjs "^06"      # exporta solo el 06
+node scripts/guiones.mjs             # vuelve a generar GUIONES.md y guiones/
+python3 scripts/sonidos.py           # vuelve a generar música y efectos (numpy + ffmpeg)
 ```
 
-- Textos y tiempos: `src/videos/*.tsx`.
-- Colores, letras y piezas comunes (celular, titulares, cierre "Comenta…"): `src/ui.tsx`.
-- Capturas de los proyectos: `public/capturas/` (las de la Pizzería Bambino y VIGÍA ya están listas para videos nuevos).
-- Las letras van dentro de `public/fonts/`, así que se exporta sin internet.
-
-Los textos quedan dentro de la zona segura de TikTok (sin tapar los botones de la derecha ni la descripción de abajo).
+Para un video nuevo: copia uno de `src/data/*.ts`, cambia `id`, `theme`, escenas y `say` (el diálogo), y exporta.

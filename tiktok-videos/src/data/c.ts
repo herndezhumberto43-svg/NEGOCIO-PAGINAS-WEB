@@ -1,0 +1,136 @@
+import type { VideoSpec } from "../engine/types";
+
+export const C: VideoSpec[] = [
+  {
+    id: "23-barberia", title: "Barbería", theme: "barberia",
+    caption: "Cero filas, cita por WhatsApp ✂️ Comenta CORTE.",
+    tags: "#barberia #barber #barbershop #fade #corteshombre #barbero",
+    scenes: [
+      { type: "hook", style: "slam", text: "Cero *filas.* / Cita por / *WhatsApp.*", say: "Cero filas. Cita por WhatsApp. Así trabaja una barbería que no pierde clientes." },
+      { type: "text", title: "El cliente ve la fila… *y se va.*", body: "Y no regresa.", say: "El cliente llega, ve la fila de cuatro y se va. Y muchas veces no regresa." },
+      { type: "calendar", title: "Mejor que *aparte su hora:*", day: "Viernes 20", slots: ["11:00", "12:00", "13:00", "17:00", "18:00", "19:00"], pick: 4, say: "Mejor que aparte su hora desde el celular: escoge barbero, servicio y horario." },
+      { type: "site", name: "Barbería Navaja", emoji: "💈", tagline: "Cortes clásicos, fades y barba con toalla caliente.", cta: "Apartar mi hora", items: [["✂️", "Corte", "$150"], ["🧔", "Barba", "$100"], ["💈", "Corte + barba", "$220"], ["👦", "Corte niño", "$120"]], label: "Tus precios *a la vista*", say: "Con tus servicios, precios y fotos de tus mejores cortes." },
+      { type: "cta", word: "CORTE", line: "y te muestro cómo quedaría tu barbería.", say: "Comenta CORTE y te muestro cómo quedaría la página de tu barbería." },
+    ],
+  },
+  {
+    id: "24-consultorio-medico", title: "Consultorio médico", theme: "farmacia",
+    caption: "Doctor: tus pacientes ya te buscan en Google antes de ir 🩺 Comenta CONSULTA.",
+    tags: "#medico #consultorio #doctor #salud #citasmedicas #medicinageneral",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🩺", text: "Doctor: tus pacientes *te buscan en Google* antes de ir.", say: "Doctor, doctora: tus pacientes te buscan en Google antes de ir a consulta." },
+      { type: "list", title: "Y quieren saber:", items: [["💲", "Cuánto cuesta la consulta"], ["🕐", "Qué horario tienes"], ["📍", "Dónde estás"], ["🎓", "Tu especialidad y cédula"]], say: "Quieren saber cuánto cuesta la consulta, tu horario, dónde estás y tu especialidad." },
+      { type: "site", name: "Dra. Paula Méndez", emoji: "👩‍⚕️", tagline: "Medicina general y familiar. Consulta y visitas a domicilio.", cta: "Agendar consulta", items: [["🩺", "Consulta general", "$500"], ["🏠", "Visita a domicilio", "$900"], ["📋", "Certificado médico", "$250"], ["💉", "Aplicación de inyecciones", "$80"]], label: "Todo *claro y confiable*", say: "En tu página lo encuentran todo, y agendan su consulta con un botón." },
+      { type: "calendar", title: "Agenda *ordenada:*", day: "Lunes 12", slots: ["9:00", "9:30", "10:00", "17:00", "17:30", "18:00"], pick: 3, say: "Te llega la cita ordenada por WhatsApp, y tú confirmas." },
+      { type: "cta", word: "CONSULTA", line: "y te propongo la página de tu consultorio.", say: "Comenta CONSULTA y te propongo la página de tu consultorio." },
+    ],
+  },
+  {
+    id: "25-psicologo", title: "Psicólogo", theme: "salud",
+    caption: "Pedir ayuda cuesta. Hazlo fácil para tus pacientes 💜 Comenta TERAPIA.",
+    tags: "#psicologo #psicologia #saludmental #terapia #terapeuta #bienestar",
+    scenes: [
+      { type: "hook", text: "Pedir ayuda *ya cuesta trabajo.* No lo hagas más difícil.", say: "Para muchas personas, pedir ayuda ya cuesta trabajo. No se lo hagas más difícil." },
+      { type: "text", title: "Muchos no se animan a *llamar.*", body: "Pero sí a escribir, en privado, a cualquier hora.", say: "Mucha gente no se anima a llamar por teléfono. Pero sí a escribir, en privado y a su ritmo." },
+      { type: "site", name: "Psic. Laura Vega", emoji: "🌿", tagline: "Terapia individual y de pareja. Presencial y en línea.", cta: "Agendar primera sesión", items: [["🧠", "Ansiedad y estrés", ""], ["💑", "Terapia de pareja", ""], ["🧒", "Adolescentes", ""], ["💻", "Sesiones en línea", ""]], label: "Un espacio *que da calma*", say: "Tu página puede ser un espacio que dé calma: con qué temas trabajas, cómo son las sesiones y un botón discreto para agendar." },
+      { type: "list", title: "Lo que da *tranquilidad:*", items: [["🔒", "Confidencialidad explicada"], ["💻", "Opción en línea"], ["💲", "Costo claro desde el inicio"]], say: "Explica la confidencialidad, ofrece sesiones en línea y pon el costo claro desde el inicio." },
+      { type: "cta", word: "TERAPIA", line: "y te ayudo con la página de tu consulta.", say: "Comenta TERAPIA y te ayudo con la página de tu consulta." },
+    ],
+  },
+  {
+    id: "26-nutriologo", title: "Nutriólogo", theme: "vivero", music: "pop",
+    caption: "Tus pacientes quieren empezar hoy. Que puedan agendar hoy 🥗 Comenta NUTRI.",
+    tags: "#nutriologo #nutricion #nutricionista #alimentacionsaludable #bajardepeso #salud",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🥗", text: "“El lunes empiezo.” *Que el lunes te encuentren a ti.*", say: "El lunes empiezo, dicen todos. Que ese lunes te encuentren a ti." },
+      { type: "site", name: "Nutri Balance", emoji: "🍎", tagline: "Planes de alimentación personalizados. Consulta presencial y en línea.", cta: "Agendar valoración", items: [["⚖️", "Primera consulta", "$600"], ["📅", "Seguimiento", "$400"], ["🏃", "Nutrición deportiva", "$700"], ["💻", "Consulta en línea", "$450"]], label: "Paquetes *claros*", say: "En tu página: tus consultas, paquetes de seguimiento y consulta en línea para pacientes de cualquier ciudad." },
+      { type: "map", title: "Pacientes de *cualquier ciudad:*", pins: ["Monterrey", "CDMX", "Guadalajara", "Mérida", "Puebla"], say: "Con consulta en línea, tu agenda ya no depende de tu colonia: puedes atender a gente de cualquier ciudad." },
+      { type: "tip", kicker: "Tip", emoji: "📸", text: "Comparte *recetas fáciles* en tu página: te encuentran en Google.", say: "Un tip: publica recetas fáciles en tu página. La gente las busca en Google y así te conoce." },
+      { type: "cta", word: "NUTRI", line: "y te muestro cómo quedaría la tuya.", say: "Comenta NUTRI y te muestro cómo quedaría la tuya." },
+    ],
+  },
+  {
+    id: "27-floreria", title: "Florería", theme: "boda",
+    caption: "El 14 de febrero y el 10 de mayo, ¿te van a encontrar? 💐 Comenta FLORES.",
+    tags: "#floreria #flores #arreglosflorales #ramos #10demayo #sanvalentin",
+    scenes: [
+      { type: "hook", text: "14 de febrero. 10 de mayo. *¿Te van a encontrar?*", say: "Catorce de febrero, diez de mayo. Todos buscan flores a última hora. ¿Te van a encontrar a ti?" },
+      { type: "site", name: "Florería Pétalo", emoji: "💐", tagline: "Arreglos, ramos y flores para eventos. Entrega el mismo día.", cta: "Pedir arreglo", items: [["🌹", "Ramo de 12 rosas", "$650"], ["💐", "Arreglo primaveral", "$480"], ["🌷", "Tulipanes en caja", "$720"], ["🎈", "Ramo con globo", "$550"]], label: "Catálogo *que enamora*", say: "Con tu catálogo en línea, el cliente escoge el arreglo, pone la dirección y el mensaje de la tarjeta." },
+      { type: "chat", name: "Cliente", msgs: [["c", "Quiero el ramo de 12 rosas 🌹"], ["c", "Para hoy, a esta dirección"], ["c", "Tarjeta: “Feliz aniversario, mi amor”"], ["n", "¡Listo! Sale a las 4 pm 💐"]], say: "Y el pedido te llega completo: arreglo, dirección y tarjeta. Sin diez mensajes de ida y vuelta." },
+      { type: "text", title: "Y para *bodas y eventos*", body: "una galería con tus mejores montajes.", say: "Y para bodas y eventos, una galería con tus mejores montajes." },
+      { type: "cta", word: "FLORES", line: "y te muestro cómo quedaría tu florería.", say: "Comenta FLORES y te muestro cómo quedaría tu florería en línea." },
+    ],
+  },
+  {
+    id: "28-seguridad", title: "Seguridad y cámaras", theme: "seguridad",
+    caption: "Si vendes seguridad, tu imagen tiene que dar seguridad 🔒 Comenta CÁMARAS.",
+    tags: "#camarasdeseguridad #cctv #seguridad #videovigilancia #alarmas #instalador",
+    scenes: [
+      { type: "hook", text: "Si vendes seguridad, tu imagen *tiene que dar seguridad.*", say: "Si vendes seguridad, tu imagen tiene que dar seguridad." },
+      { type: "phone", src: "capturas/vigia.jpg", h: 6000, label: "Proyecto real · *seguridad*", say: "Esta es la página que hice para una empresa de cámaras y seguridad: servicios, cotizaciones y contacto directo." },
+      { type: "list", title: "Lo que tiene:", items: [["📹", "Catálogo de servicios"], ["🔎", "Filtro por tipo de solución"], ["💬", "Cotización por WhatsApp"], ["⭐", "Calificación de clientes"]], say: "Tiene su catálogo de servicios, filtros por tipo de solución, botón para cotizar por WhatsApp y sus calificaciones." },
+      { type: "notif", title: "Clientes *de hogar y empresa:*", notifs: [["WhatsApp", "Cotización: 4 cámaras para casa"], ["WhatsApp", "Cotización: control de acceso para oficina"], ["WhatsApp", "Cotización: cerca eléctrica"]], say: "Así le llegan cotizaciones de casas, oficinas y negocios." },
+      { type: "cta", word: "CÁMARAS", line: "y te hago una así para tu empresa.", say: "Comenta CÁMARAS y te hago una así para tu empresa." },
+    ],
+  },
+  {
+    id: "29-pizzeria", title: "Pizzería", theme: "pizza",
+    caption: "Una pizzería que vende por WhatsApp sin perder pedidos 🍕 Comenta PIZZA.",
+    tags: "#pizzeria #pizza #comidaadomicilio #pedidosporwhatsapp #restaurante #negociolocal",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🍕", text: "Una pizzería que *vende sola* por WhatsApp.", say: "Te enseño una pizzería que vende casi sola por WhatsApp." },
+      { type: "phone", src: "capturas/bambino.jpg", h: 6000, label: "Proyecto real · *pizzería*", say: "Esta es la página real de una pizzería: paquetes, promociones y un botón de agregar en cada pizza." },
+      { type: "receipt", title: "PEDIDO #128", lines: [["Pizza grande mexicana", "$190"], ["Pizza vegetariana", "$190"], ["Refresco 1.5 L", "$35"], ["Envío", "$0"]], total: "$415", note: "Llegó así, completo, al WhatsApp", say: "El cliente arma su pedido y le llega así a la pizzería: completo, con total y dirección." },
+      { type: "text", title: "Menos llamadas. *Más pedidos.*", body: "Y nada de anotar mal la dirección.", say: "Menos llamadas, más pedidos, y nada de anotar mal la dirección." },
+      { type: "cta", word: "PIZZA", line: "y te hago una así para tu negocio.", say: "Comenta PIZZA y te hago una así para tu negocio." },
+    ],
+  },
+  {
+    id: "30-carnitas", title: "Carnitas", theme: "mercado",
+    caption: "Carnitas con pedidos y reservaciones por WhatsApp 🐷 Comenta CARNITAS.",
+    tags: "#carnitas #comidamexicana #fondas #restaurantefamiliar #pedidosporwhatsapp #tacos",
+    scenes: [
+      { type: "hook", style: "slam", text: "Maciza, / cuerito / y *buche.*", say: "Maciza, cuerito y buche. Y todo por WhatsApp." },
+      { type: "phone", src: "capturas/carnitas.jpg", h: 6000, stops: [[10, 0], [80, 0.2], [140, 0.45], [200, 0.6]], label: "Proyecto real · *carnitas*", say: "Esta es la página real de unas carnitas. El cliente escoge su carne, cómo la quiere, en taco, torta o por kilo, y lo pide por WhatsApp." },
+      { type: "calendar", title: "Y *reservan mesa* para el domingo:", day: "Domingo 22", slots: ["9:00", "10:00", "11:00", "12:00", "13:00", "14:00"], pick: 3, say: "Y para el domingo familiar, reservan mesa desde la página." },
+      { type: "stat", value: 4.9, label: "Calificación en Google", suffix: " ★", sub: "Las reseñas también se muestran en la página.", say: "Y sus reseñas de Google también se muestran ahí, para dar confianza." },
+      { type: "cta", word: "CARNITAS", line: "y te hago la de tu fonda o restaurante.", say: "Comenta CARNITAS y te hago la de tu fonda o restaurante." },
+    ],
+  },
+  {
+    id: "31-hotel", title: "Hotel y hospedaje", theme: "playa",
+    caption: "Reservaciones directas, sin pagar comisión de más 🏝️ Comenta HOTEL.",
+    tags: "#hotel #hospedaje #airbnb #turismo #cabañas #viajes",
+    scenes: [
+      { type: "hook", text: "¿Cuánta *comisión* le pagas a las apps de reservas?", say: "¿Cuánta comisión le pagas a las apps de reservaciones por cada huésped?" },
+      { type: "text", title: "Tu página es tu *recepción en línea.*", body: "Reservas directas, sin intermediarios.", say: "Tu propia página es tu recepción en línea: el huésped que ya te conoce puede reservar directo contigo." },
+      { type: "site", name: "Cabañas Mar Azul", emoji: "🏝️", tagline: "Frente al mar. Desayuno incluido. Mascotas bienvenidas.", cta: "Consultar disponibilidad", items: [["🛏️", "Habitación doble", "$1,200"], ["👨‍👩‍👧", "Cabaña familiar", "$2,100"], ["🌅", "Suite vista al mar", "$2,800"], ["🐶", "Mascotas", "Bienvenidas"]], label: "Fotos que *venden el viaje*", say: "Con fotos que venden el viaje, tus tipos de habitación y un botón para consultar disponibilidad." },
+      { type: "tip", kicker: "Tip", emoji: "🔁", text: "Al huésped que ya vino, mándale *tu página* para que la próxima reserve directo.", say: "Tip: a cada huésped que ya vino, mándale tu página. La próxima vez reserva directo contigo." },
+      { type: "cta", word: "HOTEL", line: "y te muestro cómo quedaría la de tu hospedaje.", say: "Comenta HOTEL y te muestro cómo quedaría la de tu hospedaje." },
+    ],
+  },
+  {
+    id: "32-salon-eventos", title: "Salón de eventos", theme: "fiesta",
+    caption: "Que vean tu salón antes de preguntar 🎉 XV años, bodas y cumpleaños. Comenta FIESTA.",
+    tags: "#salondeeventos #xvaños #bodas #fiestas #eventos #banquetes",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🎉", text: "XV años, bodas, cumpleaños… *¿ven tu salón antes de preguntar?*", say: "Quince años, bodas, cumpleaños. ¿Tus clientes pueden ver tu salón antes de preguntar?" },
+      { type: "list", title: "Lo que todos preguntan:", items: [["👥", "¿Para cuántas personas?"], ["📅", "¿Tienen el sábado 15?"], ["🍽️", "¿Incluye banquete?"], ["💲", "¿Cuánto cuesta?"]], say: "Para cuántas personas, si tienes libre tal fecha, si incluye banquete y cuánto cuesta. Siempre lo mismo." },
+      { type: "site", name: "Salón Jardín Real", emoji: "🥂", tagline: "Jardín y salón para 50 a 300 personas.", cta: "Ver paquetes", items: [["🎂", "Paquete cumpleaños", "Cotiza"], ["👗", "Paquete XV años", "Cotiza"], ["💍", "Paquete boda", "Cotiza"], ["🍽️", "Banquete por persona", "Cotiza"]], label: "Tus paquetes, *bien explicados*", say: "En tu página respondes todo eso: capacidad, paquetes, galería de eventos y fechas disponibles." },
+      { type: "calendar", title: "Fechas *disponibles:*", day: "Marzo", slots: ["Sáb 1", "Sáb 8", "Sáb 15", "Sáb 22", "Sáb 29", "Dom 30"], pick: 2, say: "El cliente ve qué fechas tienes libres y aparta la suya por WhatsApp." },
+      { type: "cta", word: "FIESTA", line: "y te muestro cómo quedaría tu salón.", say: "Comenta FIESTA y te muestro cómo quedaría la página de tu salón." },
+    ],
+  },
+  {
+    id: "33-pasteleria", title: "Pastelería", theme: "pastel",
+    caption: "Pasteles por encargo sin 20 mensajes de ida y vuelta 🎂 Comenta PASTEL.",
+    tags: "#pasteleria #pasteles #reposteria #pastelesporencargo #cupcakes #emprendedoras",
+    scenes: [
+      { type: "hook", text: "¿Cuántos mensajes necesitas para *cerrar un pastel?*", say: "¿Cuántos mensajes necesitas para cerrar el pedido de un pastel? ¿Veinte? ¿Treinta?" },
+      { type: "chat", name: "Cliente", msgs: [["c", "¿Cuánto un pastel?"], ["n", "¿Para cuántas personas?"], ["c", "Unas 20"], ["n", "¿De qué sabor?"], ["c", "¿Qué sabores tienen?"], ["n", "Chocolate, tres leches, red velvet…"]], say: "Cuánto cuesta, para cuántos, qué sabor, qué sabores tienen… y así toda la tarde." },
+      { type: "steps", title: "Con tu página, en *4 toques:*", steps: ["Tamaño", "Sabor y relleno", "Decoración", "Fecha de entrega"], say: "Con tu página lo eligen en cuatro toques: tamaño, sabor, decoración y fecha." },
+      { type: "receipt", title: "PEDIDO PASTEL", lines: [["Tamaño: 20 personas", "✓"], ["Sabor: tres leches", "✓"], ["Decoración: unicornio", "✓"], ["Entrega: sábado 2 pm", "✓"]], total: "LISTO", note: "Te llega completo por WhatsApp", say: "Y te llega así, completo. Tú solo confirmas y pides el anticipo." },
+      { type: "cta", word: "PASTEL", line: "y te muestro cómo quedaría la tuya.", say: "Comenta PASTEL y te muestro cómo quedaría la tuya." },
+    ],
+  },
+];

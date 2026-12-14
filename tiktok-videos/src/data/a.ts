@@ -1,0 +1,147 @@
+import type { VideoSpec } from "../engine/types";
+
+const EST_STOPS: [number, number][] = [[0, 0], [50, 0], [80, 0.215], [120, 0.24], [150, 0.475], [190, 0.5], [220, 0.79], [400, 0.79]];
+
+export const A: VideoSpec[] = [
+  {
+    id: "01-presentacion", title: "Presentación", theme: "wagner",
+    caption: "¿Tu negocio sale en Google? 👀 Hago páginas web para negocios de todo México. Comenta PÁGINA y te digo cuánto cuesta la tuya.",
+    tags: "#paginasweb #emprendedores #negociospequeños #marketingdigital #mexico #fyp",
+    scenes: [
+      { type: "hook", style: "slam", text: "Tu negocio / *no existe* / si no sale / en *Google.*", say: "Tu negocio no existe si no sale en Google. Y te lo voy a demostrar." },
+      { type: "text", kicker: "Wagner Web", title: "Hago *páginas web* para negocios.", body: "Taquerías, estéticas, consultorios, constructoras…", say: "Soy de Wagner Web y hago páginas web para negocios: desde una taquería hasta una constructora." },
+      { type: "phone", src: "capturas/carnitas.jpg", h: 6000, label: "Carnitas · *pedidos por WhatsApp*", say: "Esta es de unas carnitas: el cliente arma su pedido y le llega directo al WhatsApp." },
+      { type: "phone", src: "capturas/estetica.jpg", h: 12664, label: "Estética · *citas en línea*", say: "Esta es de una estética: la clienta aparta su cita sin llamar." },
+      { type: "phone", src: "capturas/fuoco.jpg", h: 6000, label: "Pizzería · *menú y domicilio*", say: "Y esta de una pizzería, con su menú y pedidos a domicilio." },
+      { type: "text", title: "No necesitas saber de *computación.*", body: "Yo hago todo, te la entrego en *5 a 10 días* y te enseño a usarla.", say: "No necesitas saber de computación. Yo hago todo, te la entrego en cinco a diez días y te enseño a usarla." },
+      { type: "text", title: "Trabajo con negocios de *todo México.*", body: "Todo por WhatsApp, sin que salgas de tu negocio.", say: "Y trabajo con negocios de todo México, todo por WhatsApp." },
+      { type: "cta", word: "PÁGINA", line: "y te digo cuánto cuesta la de tu negocio.", say: "Comenta PÁGINA y te digo cuánto costaría la de tu negocio." },
+    ],
+  },
+  {
+    id: "02-precios", title: "Precios", theme: "marcador",
+    caption: "Precios claros, sin letras chiquitas. ¿Otro presupuesto? Dime cuánto puedes invertir y lo ajustamos 💬",
+    tags: "#paginaweb #preciosclaros #pymes #emprendedores #negociopropio #parati",
+    scenes: [
+      { type: "hook", style: "marker", text: "¿Te cobraron *$15,000* por una página web?", say: "¿Te cobraron quince mil pesos por una página web? Espérate, mira esto." },
+      { type: "text", title: "Mis precios, *sin rodeos.*", say: "Te digo mis precios sin rodeos." },
+      { type: "price", name: "Paquete Básico", price: "$2,000", items: ["Página de una sección", "Tu menú o productos", "Horario y ubicación", "Botón a tu WhatsApp", "Lista en 5 días"], say: "Paquete Básico, dos mil pesos: una página con tu menú o productos, horario, ubicación y botón directo a tu WhatsApp. Lista en cinco días." },
+      { type: "price", name: "Paquete Negocio", tag: "El más pedido", price: "$4,500", items: ["Página completa", "Catálogo con precios", "Galería de tus trabajos", "Alta en Google Maps", "4 diseños para redes"], say: "Paquete Negocio, cuatro mil quinientos: página completa, catálogo, galería, alta en Google Maps y cuatro diseños para tus redes." },
+      { type: "price", name: "Paquete Pro", from: true, price: "$8,000", items: ["Todo lo del Negocio", "Panel de ventas e inventario", "Control de fiados", "Desde tu celular"], say: "Y el Pro, desde ocho mil: además incluye un panel para llevar ventas, inventario y fiados desde tu celular." },
+      { type: "text", title: "¿Tu presupuesto es *otro?*", body: "Dime cuánto puedes invertir y lo ajustamos.", say: "¿Tu presupuesto es otro? Dime cuánto puedes invertir y lo ajustamos." },
+      { type: "cta", word: "PRECIO", line: "y te mando una propuesta para tu negocio.", say: "Comenta PRECIO y te mando una propuesta para tu negocio." },
+    ],
+  },
+  {
+    id: "03-estetica", title: "Estética", theme: "flores",
+    caption: "Así queda la página de una estética: la clienta agenda su cita y te llega por WhatsApp 💅 ¿Quieres una así? Comenta CITA.",
+    tags: "#estetica #barberia #salondebelleza #uñas #paginaweb #emprendedoras",
+    scenes: [
+      { type: "hook", kicker: "Proyecto real", text: "Así queda la página de una *estética.*", say: "Así queda la página de una estética. Mírala." },
+      { type: "phone", src: "capturas/estetica.jpg", h: 12664, stops: EST_STOPS, label: "Servicios · familia · *citas*", say: "Arriba, su nombre y un botón para agendar. Luego sus servicios, bien claros. Atiende a damas, caballeros y niños. Y aquí lo mejor: la clienta escoge servicio, día y hora." },
+      { type: "calendar", title: "La cita llega por *WhatsApp.*", day: "Sábado 14", slots: ["10:00", "11:00", "12:00", "13:00", "16:00", "17:00"], pick: 1, say: "Escoge el horario, le da enviar, y la cita le llega a la estética por WhatsApp. Sin llamadas." },
+      { type: "text", title: "Sin llamadas. *Sin perder clientas.*", body: "Sirve igual para barberías, spas y uñas.", say: "Sin llamadas y sin perder clientas. Sirve igual para barberías, spas y uñas." },
+      { type: "cta", word: "CITA", line: "y te digo cómo tener una así.", say: "Comenta CITA y te digo cómo tener una así para tu negocio." },
+    ],
+  },
+  {
+    id: "04-mitos", title: "Mitos", theme: "marcadorNegro",
+    caption: "3 mentiras que te dijeron sobre tener página web. ¿Cuál creías tú? 👇",
+    tags: "#mitos #emprendedores #marketingdigital #negocioslocales #aprendeentiktok",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🤥", text: "3 mentiras sobre tener *página web.*", say: "Tres mentiras que te dijeron sobre tener página web." },
+      { type: "myth", n: 1, myth: "Es carísimo", truth: "Desde *$2,000* tienes la tuya, con botón directo a tu WhatsApp.", say: "Uno: es carísimo. Mentira. Desde dos mil pesos tienes la tuya, con botón directo a tu WhatsApp." },
+      { type: "myth", n: 2, myth: "Con Facebook basta", truth: "En Facebook te pierdes entre publicaciones. En tu página, el cliente ve *tus precios* y te escribe.", say: "Dos: con Facebook basta. En Facebook te pierdes entre publicaciones. En tu página, el cliente ve tus precios y te escribe directo." },
+      { type: "myth", n: 3, myth: "Necesito saber de computadoras", truth: "Tú me mandas fotos y precios. *Yo hago todo* y te enseño.", say: "Tres: necesito saber de computadoras. No. Tú me mandas fotos y precios, yo hago todo y te enseño a usarla." },
+      { type: "cta", word: "1, 2 o 3", line: "¿Cuál creías tú? Y si quieres tu página, escríbeme.", say: "¿Cuál creías tú? Dime uno, dos o tres en los comentarios." },
+    ],
+  },
+  {
+    id: "05-google-maps", title: "Google Maps", theme: "mapa",
+    caption: "Si no sales en el mapa, tus clientes se van con otro 📍 Comenta MAPA y te ayudo.",
+    tags: "#googlemaps #negocioslocales #tipsdenegocio #clientes #emprendedores",
+    scenes: [
+      { type: "hook", style: "type", text: "pizza cerca de mí…", kicker: "Alguien escribe en Google", say: "Alguien tiene hambre y escribe en Google: pizza cerca de mí." },
+      { type: "search", query: "pizza cerca de mí", results: [["Pizzería La Esquina", "Abierto · 600 m", "4.8"], ["Pizzas Don Toño", "Abierto · 1.1 km", "4.6"]], missing: "Tu negocio", say: "Le salen dos pizzerías con fotos, horario y reseñas. ¿Y la tuya? Ni aparece." },
+      { type: "map", title: "Si no sales en el mapa, *se van con otro.*", pins: ["La Esquina", "Don Toño", "Pizza Express"], you: "¿Y tu negocio?", say: "Si no sales en el mapa, tus clientes se van con otro. Así de sencillo." },
+      { type: "price", name: "Alta en Google Maps", price: "$500", items: ["Horario y fotos", "Teléfono y WhatsApp", "Enlace a tu página", "Incluida en el paquete Negocio"], say: "Yo te doy de alta en Google Maps por quinientos pesos, con horario, fotos y teléfono. Y va incluida en el paquete Negocio." },
+      { type: "tip", kicker: "Consejo gratis", emoji: "⭐", text: "Lo que más te sube son las *reseñas.*", say: "Consejo gratis: lo que más te sube en el mapa son las reseñas. Pídeselas a tus clientes contentos." },
+      { type: "cta", word: "MAPA", line: "y te ayudo a poner tu negocio en Google.", say: "Comenta MAPA y te ayudo a poner tu negocio en Google." },
+    ],
+  },
+  {
+    id: "06-dentista", title: "Dentista", theme: "dental",
+    caption: "Tu consultorio puede agendar citas aunque ya estés dormido 🦷 Comenta SONRISA.",
+    tags: "#dentista #consultoriodental #odontologia #citasenlinea #paginaweb #salud",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🦷", text: "Doctor: ¿quién contesta a tus pacientes *a las 11 de la noche?*", say: "Doctor, doctora: ¿quién le contesta a tus pacientes a las once de la noche?" },
+      { type: "chat", name: "Paciente nuevo", msgs: [["c", "Hola, ¿tienen cita para mañana? 🦷"], ["c", "Me duele una muela"], ["c", "¿Hola?"], ["n", "Buenos días, perdón, apenas vi su mensaje 🙏"], ["c", "Ya fui a otro consultorio, gracias"]], label: "11:40 p. m.", say: "Te escribe un paciente con dolor de muela en la noche. Tú lo ves hasta la mañana, y ya se fue con otro consultorio." },
+      { type: "site", name: "Dental Sonrisa", emoji: "🦷", tagline: "Limpieza, resinas, ortodoncia y urgencias.", cta: "Agendar cita", items: [["✨", "Limpieza dental", "$600"], ["🦷", "Resina", "$800"], ["😁", "Valoración de ortodoncia", "Gratis"], ["🚑", "Urgencias", "Llámanos"]], label: "Tu página *trabaja de noche*", say: "Con tu página, el paciente ve tus servicios y precios a cualquier hora." },
+      { type: "calendar", title: "Y aparta su cita *solito.*", day: "Martes 9", slots: ["9:00", "10:30", "12:00", "16:00", "17:30", "19:00"], pick: 0, say: "Escoge día y hora, y la cita te llega por WhatsApp. En la mañana solo confirmas." },
+      { type: "list", title: "Lo que más piden tus *pacientes:*", items: [["💲", "Ver precios antes de ir"], ["📍", "Ubicación y cómo llegar"], ["⭐", "Reseñas de otros pacientes"], ["🛡️", "Saber qué seguros aceptas"]], say: "Y es lo que más buscan los pacientes: precios, ubicación, reseñas y si aceptas su seguro." },
+      { type: "cta", word: "SONRISA", line: "y te muestro cómo quedaría la de tu consultorio.", say: "Comenta SONRISA y te muestro cómo quedaría la página de tu consultorio." },
+    ],
+  },
+  {
+    id: "07-maestro-particular", title: "Maestro particular", theme: "cuaderno",
+    caption: "Maestra, maestro: que los papás te encuentren y te inscriban sin vueltas ✏️ Comenta CLASES.",
+    tags: "#maestros #clasesparticulares #regularizacion #docentes #educacion #emprendedores",
+    scenes: [
+      { type: "hook", text: "Maestro: ¿tus alumnos llegan *solo por recomendación?*", say: "Maestra, maestro: ¿tus alumnos llegan solo por recomendación?" },
+      { type: "text", title: "Los papás buscan *en Google* antes de preguntar.", body: "Y escogen al que les da *confianza.*", say: "Hoy los papás buscan en Google antes de preguntar. Y escogen al maestro que les da confianza." },
+      { type: "site", name: "Clases con Profe Ana", emoji: "📚", tagline: "Regularización de primaria y secundaria. En línea o presencial.", cta: "Inscribir a mi hijo", items: [["➗", "Matemáticas", "$150/h"], ["🔤", "Español y lectura", "$150/h"], ["🇺🇸", "Inglés para niños", "$180/h"], ["📝", "Guía examen de admisión", "Paquete"]], label: "Tu página de *clases*", say: "Imagina tu página: tus materias, tus precios por hora y un botón para inscribir." },
+      { type: "steps", title: "Inscribir es *así de fácil:*", steps: ["Elige la materia", "Escoge el horario", "Te llega por *WhatsApp*", "Primera clase ✅"], say: "El papá elige la materia, escoge horario y te llega la solicitud por WhatsApp. Así de fácil." },
+      { type: "tip", kicker: "Tip para maestros", emoji: "💡", text: "Pon *testimonios* de papás y el avance de tus alumnos.", say: "Un tip: pon testimonios de los papás y cómo mejoraron tus alumnos. Eso convence más que cualquier anuncio." },
+      { type: "cta", word: "CLASES", line: "y te digo cómo armar la tuya.", say: "Comenta CLASES y te ayudo a armar tu página." },
+    ],
+  },
+  {
+    id: "08-herramientas-maestros", title: "Herramientas gratis para maestros", theme: "pizarron",
+    caption: "3 herramientas gratis que te ahorran horas de trabajo, maestra, maestro 🍎 Guárdalo para después.",
+    tags: "#maestros #docentes #herramientasdigitales #googleclassroom #canva #educacion",
+    scenes: [
+      { type: "hook", text: "3 herramientas *gratis* que todo maestro debería usar", say: "Tres herramientas gratis que todo maestro debería usar. Guarda este video." },
+      { type: "list", numbered: true, title: "Apunta:", items: [["", "*Google Classroom:* tareas y avisos en un solo lugar"], ["", "*Google Forms:* exámenes que se califican solos"], ["", "*Canva para Educación:* gratis para docentes"]], say: "Uno: Google Classroom, para dejar tareas y avisos en un solo lugar. Dos: Google Forms, para hacer exámenes que se califican solos. Tres: Canva para Educación, que es gratis para docentes, para tus materiales." },
+      { type: "tip", kicker: "Truco", emoji: "✍️", text: "En Forms activa *modo cuestionario* y pon la respuesta correcta.", say: "Truco: en Google Forms activa el modo cuestionario, marca la respuesta correcta y la calificación sale sola." },
+      { type: "text", title: "¿Das clases *particulares?*", body: "Una página con tus materias y horarios te consigue alumnos *mientras das clase.*", say: "Y si das clases particulares, una página con tus materias y horarios te consigue alumnos mientras tú das clase." },
+      { type: "cta", word: "MAESTRO", line: "y te paso más herramientas, o te ayudo con tu página.", say: "Comenta MAESTRO y te paso más herramientas. Y si quieres tu página, también te ayudo." },
+    ],
+  },
+  {
+    id: "09-paneles-solares", title: "Paneles solares", theme: "solar",
+    caption: "Si vendes o instalas paneles solares, tu página puede traerte cotizaciones listas ☀️ Comenta SOLAR.",
+    tags: "#panelessolares #energiasolar #ahorrodeenergia #instaladores #paginaweb #negocios",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "☀️", text: "¿Instalas paneles solares? Tu cliente pregunta: *¿cuánto me ahorro?*", say: "¿Instalas paneles solares? Lo primero que te pregunta el cliente es: ¿y cuánto me ahorro?" },
+      { type: "site", name: "SolarMax", emoji: "🔆", tagline: "Paneles para casa, negocio e industria. Instalación y trámites.", cta: "Cotizar con mi recibo", items: [["🏠", "Casa habitación", "Cotiza"], ["🏪", "Comercios", "Cotiza"], ["🏭", "Industria", "Proyecto"], ["📸", "Instalaciones hechas", "Ver"]], label: "Tu página *cotiza por ti*", say: "En tu página el cliente elige si es casa, negocio o industria, y sube la foto de su recibo de luz." },
+      { type: "steps", title: "Tu página *hace el primer filtro:*", steps: ["Sube su *recibo de luz*", "Dice cuánto paga al bimestre", "Te llega a *WhatsApp*", "Tú solo cotizas"], say: "Así te llega el cliente con su recibo y lo que paga al bimestre. Tú solo cotizas, sin perder tiempo con curiosos." },
+      { type: "notif", title: "Mientras tú *instalas:*", notifs: [["WhatsApp", "Nueva cotización: casa, paga $2,800 bimestral"], ["WhatsApp", "Nueva cotización: tienda de abarrotes"], ["Google", "Alguien pidió indicaciones a tu bodega"]], say: "Y mientras tú estás en una instalación, te siguen llegando solicitudes." },
+      { type: "text", title: "Sirve igual para *grandes y pequeños.*", body: "Desde un instalador independiente hasta una empresa con cuadrillas.", say: "Sirve igual si eres instalador independiente o una empresa con varias cuadrillas." },
+      { type: "cta", word: "SOLAR", line: "y te armo una propuesta para tu empresa.", say: "Comenta SOLAR y te armo una propuesta para tu empresa." },
+    ],
+  },
+  {
+    id: "10-purificadora", title: "Purificadora de agua", theme: "agua",
+    caption: "Pedidos de garrafones sin teléfono ocupado 💧 Comenta AGUA.",
+    tags: "#purificadora #aguapurificada #garrafones #negociolocal #pedidosporwhatsapp #emprendedores",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "💧", text: "¿Todavía tomas pedidos de garrafones *por teléfono?*", say: "¿Todavía tomas los pedidos de garrafones por teléfono?" },
+      { type: "chat", name: "Vecina de la 5", msgs: [["c", "Me trae 2 garrafones porfa"], ["n", "¿A qué dirección?"], ["c", "La de siempre 😅"], ["n", "¿Cuál es la de siempre? 😬"], ["c", "Calle 5 #120, casa azul"]], say: "Y luego es esto: que la de siempre, que cuál es la de siempre… y se te va media mañana." },
+      { type: "site", name: "Agua Pura La Fuente", emoji: "🚰", tagline: "Agua purificada a domicilio. Pide en 10 segundos.", cta: "Pedir garrafones", items: [["💧", "Garrafón 20 L", "$35"], ["🧊", "Bolsa de hielo 5 kg", "$30"], ["🔁", "Pedido fijo semanal", "Pídelo"]], label: "Pedido con *dirección incluida*", say: "Con tu página, el cliente elige cuántos garrafones, pone su dirección una vez, y el pedido llega completo a tu WhatsApp." },
+      { type: "notif", title: "Pedidos *ordenaditos:*", notifs: [["WhatsApp", "Pedido: 2 garrafones · Calle 5 #120"], ["WhatsApp", "Pedido: 3 garrafones + hielo · Av. Juárez 44"], ["WhatsApp", "Pedido fijo: cada lunes, 4 garrafones"]], say: "Así llegan: ordenaditos, con dirección y cantidad. Tu repartidor sale sin preguntar nada." },
+      { type: "cta", word: "AGUA", line: "y te digo cómo poner los pedidos en automático.", say: "Comenta AGUA y te digo cómo tener tus pedidos así." },
+    ],
+  },
+  {
+    id: "11-vivero", title: "Vivero", theme: "vivero",
+    caption: "Tu vivero en el celular de tus clientes 🌿 Comenta PLANTAS.",
+    tags: "#vivero #plantas #plantlover #jardineria #plantasdeinterior #negociolocal",
+    scenes: [
+      { type: "hook", text: "Tienes *cientos de plantas.* ¿Y tus clientes cómo las ven?", say: "Tienes cientos de plantas en tu vivero. ¿Y tus clientes cómo las ven sin ir?" },
+      { type: "site", name: "Vivero El Roble", emoji: "🪴", tagline: "Plantas de interior, exterior y frutales. Entrega a domicilio.", cta: "Ver catálogo", items: [["🌿", "Monstera mediana", "$280"], ["🌵", "Suculentas (3)", "$120"], ["🍋", "Limonero injertado", "$350"], ["🪴", "Macetas de barro", "Desde $40"]], label: "Catálogo con *fotos y precios*", say: "Con un catálogo en línea: foto, precio y un botón para apartar. El cliente llega sabiendo qué quiere." },
+      { type: "tip", kicker: "Idea que vende", emoji: "💡", text: "Pon una *ficha de cuidados* en cada planta: luz, riego y tamaño.", say: "Una idea que vende mucho: ponle a cada planta su ficha de cuidados: cuánta luz necesita, cada cuándo se riega y qué tamaño alcanza." },
+      { type: "grid", title: "Sirve para *todo lo verde:*", items: [["🪴", "Viveros"], ["💐", "Florerías"], ["🌳", "Paisajismo"], ["🍅", "Huertos"], ["🌱", "Semillas"], ["🧑‍🌾", "Jardineros"]], say: "Y sirve para viveros, florerías, paisajismo, huertos o jardineros." },
+      { type: "cta", word: "PLANTAS", line: "y te muestro cómo quedaría tu catálogo.", say: "Comenta PLANTAS y te muestro cómo quedaría tu catálogo." },
+    ],
+  },
+];
