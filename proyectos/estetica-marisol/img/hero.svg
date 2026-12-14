@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fb3"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#e0a93b"/><stop offset="1" stop-color="#b97a17"/></linearGradient>
+    <linearGradient id="polish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d7f"/><stop offset="1" stop-color="#c2004f"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3a0657" flood-opacity=".35"/></filter>
+  </defs>
+  <circle cx="260" cy="260" r="236" fill="url(#bg)"/>
+  <circle cx="260" cy="260" r="236" fill="none" stroke="url(#gold)" stroke-width="6"/>
+  <circle cx="260" cy="260" r="200" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="2 10"/>
+  <!-- comb -->
+  <g transform="rotate(-28 170 300)" filter="url(#sh)">
+    <rect x="70" y="270" width="210" height="38" rx="10" fill="#fff"/>
+    <g fill="#fff">
+      <rect x="82" y="300" width="7" height="58" rx="3"/><rect x="98" y="300" width="7" height="58" rx="3"/><rect x="114" y="300" width="7" height="58" rx="3"/><rect x="130" y="300" width="7" height="58" rx="3"/><rect x="146" y="300" width="7" height="58" rx="3"/><rect x="162" y="300" width="7" height="58" rx="3"/><rect x="178" y="300" width="7" height="44" rx="3"/><rect x="194" y="300" width="7" height="44" rx="3"/><rect x="210" y="300" width="7" height="44" rx="3"/><rect x="226" y="300" width="7" height="44" rx="3"/><rect x="242" y="300" width="7" height="44" rx="3"/><rect x="258" y="300" width="7" height="44" rx="3"/>
+    </g>
+    <rect x="70" y="270" width="210" height="10" rx="5" fill="url(#gold)"/>
+  </g>
+  <!-- scissors -->
+  <g transform="rotate(32 300 210)" filter="url(#sh)">
+    <path d="M300 205 L430 150 Q440 147 438 157 L312 222 Z" fill="#f4f1f8"/>
+    <path d="M300 215 L430 270 Q440 273 438 263 L312 198 Z" fill="#dcd6e6"/>
+    <circle cx="303" cy="210" r="7" fill="url(#gold)"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="12">
+      <ellipse cx="250" cy="172" rx="36" ry="26" transform="rotate(-20 250 172)"/>
+      <ellipse cx="250" cy="248" rx="36" ry="26" transform="rotate(20 250 248)"/>
+    </g>
+    <path d="M280 188 L302 206 M280 232 L302 214" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- polish bottle -->
+  <g transform="translate(330 250) rotate(12)" filter="url(#sh)">
+    <rect x="22" y="-70" width="36" height="78" rx="6" fill="url(#gold)"/>
+    <rect x="28" y="-62" width="6" height="62" rx="3" fill="#fff" opacity=".45"/>
+    <path d="M10 8 h60 q14 0 14 14 v84 q0 22 -22 22 h-44 q-22 0 -22 -22 v-84 q0 -14 14 -14z" fill="url(#polish)"/>
+    <path d="M10 8 h60 q14 0 14 14 v84 q0 22 -22 22 h-44 q-22 0 -22 -22 v-84 q0 -14 14 -14z" fill="url(#glass)"/>
+    <rect x="14" y="56" width="52" height="26" rx="6" fill="#fff" opacity=".9"/>
+    <text x="40" y="74" font-family="Georgia,serif" font-size="13" font-style="italic" text-anchor="middle" fill="#b0006a">Marisol</text>
+  </g>
+  <!-- drop -->
+  <path d="M190 400 q12 18 0 30 q-12 -12 0 -30z" fill="url(#polish)" opacity=".9"/>
+  <!-- sparkles -->
+  <g fill="#fff">
+    <path d="M130 140 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+    <path d="M410 380 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
+    <path d="M380 110 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffe7a3"/>
+    <path d="M120 360 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffe7a3"/>
+  </g>
+</svg>

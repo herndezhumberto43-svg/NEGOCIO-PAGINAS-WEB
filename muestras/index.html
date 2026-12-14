@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos de muestra</title>
+<meta name="description" content="Páginas web y apps hechas para negocios de Mérida: restaurantes, estéticas, pizzerías, seguridad y tienda en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--s:#0f1114;--s2:#15181d;--line:#23272e;--line2:#30353d;--t:#f5f6f7;--m:#a3a9b3;--d:#7d838e;--a:#ff5a1f;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,8,10,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:900 19px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--a)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px Archivo,sans-serif;text-decoration:none;border-radius:12px;padding:12px 18px;min-height:44px;transition:transform 160ms var(--ease),background-color 160ms ease,border-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.bp{background:var(--a);color:#0a0a0a}
+.bg{border:1.5px solid var(--line2)}
+header{padding:clamp(48px,8vw,88px) 0 clamp(28px,4vw,44px);background:radial-gradient(760px 420px at 90% 0,rgba(255,90,31,.15),transparent 60%)}
+header h1{font-weight:900;font-size:clamp(36px,6vw,64px);line-height:1.02;max-width:16ch;text-wrap:balance}
+header h1 span{color:var(--a)}
+header p{color:var(--m);font-size:clamp(17px,2vw,19px);max-width:56ch;margin-top:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filters button{font:600 14px Inter,sans-serif;color:var(--m);background:transparent;border:1.5px solid var(--line2);border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;transition:transform 160ms var(--ease),color 160ms ease,border-color 160ms ease,background-color 160ms ease}
+.filters button:active{transform:scale(.97)}
+.filters button[aria-pressed="true"]{background:var(--t);color:#0a0a0a;border-color:var(--t)}
+main{padding-bottom:72px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.shot{display:block;aspect-ratio:16/10;background:var(--s2);border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 400ms var(--ease)}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--m)}
+.tag.hot{background:var(--a);border-color:var(--a);color:#0a0a0a}
+.card h3{font-size:23px;font-weight:800;line-height:1.15}
+.card p{color:var(--m);font-size:15px}
+.card ul{list-style:none;display:grid;gap:4px;font-size:14.5px;color:var(--m)}
+.card li{display:flex;gap:8px}.card li::before{content:"✓";color:var(--a);font-weight:700}
+.ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ft small{color:var(--d);font-size:13px}
+.see{font:800 15px Archivo,sans-serif;color:var(--a);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.see svg{width:16px;height:16px;transition:transform 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .bp:hover{background:#ff7240}.bg:hover{border-color:var(--t)}
+  .filters button:hover{color:var(--t);border-color:var(--t)}
+  .card:hover .shot img{transform:scale(1.02)}
+  .see:hover svg{transform:translateX(3px)}
+}
+.note{margin-top:28px;border:1px dashed var(--line2);border-radius:16px;padding:16px 20px;color:var(--m);font-size:14.5px}
+.cta{margin-top:40px;background:#f5f6f7;color:#0a0a0a;border-radius:26px;padding:clamp(26px,5vw,52px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.04;max-width:18ch}
+.cta h2 span{color:var(--a)}
+.cta .btn{background:#0a0a0a;color:#fff}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--d);font-size:14px}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="../pagina-principal/index.html"><i></i>Tu negocio en línea</a>
+  <a class="btn bp" href="https://wa.me/529996592548?text=Hola%2C%20vi%20tus%20proyectos%20y%20me%20interesa%20una%20p%C3%A1gina%20para%20mi%20negocio" target="_blank" rel="noopener">Cotizar</a>
+</div></nav>
+
+<header><div class="w">
+  <h1>Proyectos para negocios <span>de verdad.</span></h1>
+  <p>Restaurantes, estéticas, pizzerías, seguridad y una tienda en línea. Ábrelos y úsalos como si fueras cliente: pedidos, citas y cotizaciones que llegan directo por WhatsApp.</p>
+  <div class="filters" role="group" aria-label="Filtrar proyectos">
+    <button type="button" data-f="todos" aria-pressed="true">Todos (7)</button>
+    <button type="button" data-f="comida" aria-pressed="false">Comida</button>
+    <button type="button" data-f="servicios" aria-pressed="false">Servicios</button>
+    <button type="button" data-f="app" aria-pressed="false">Tienda en línea</button>
+  </div>
+</div></header>
+
+<main><div class="w">
+  <div class="grid">
+
+    <article class="card" data-c="comida">
+      <a class="shot" href="../proyectos/la-palapa-del-puerto/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="capturas/la-palapa-del-puerto.jpg" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="body">
+        <div class="tags"><span class="tag">Marisquería</span><span class="tag">Página completa</span></div>
+        <h3>La Palapa del Puerto</h3>
+        <p>Una marisquería con su menú completo y pedidos por teléfono.</p>
+        <ul><li>Menú por categorías con precios</li><li>Arma tu pedido y llama con todo listo</li><li>Encargos por kilo con fecha y hora</li><li>Opiniones, horario y mapa</li></ul>
+        <div class="ft"><small>Restaurante</small><a class="see" href="../proyectos/la-palapa-del-puerto/index.html" target="_blank" rel="noopener">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-c="comida">
+      <a class="shot" href="../proyectos/carnitas-el-cazo-de-oro/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="capturas/carnitas-el-cazo-de-oro.jpg" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="body">
+        <div class="tags"><span class="tag">Carnitas</span><span class="tag hot">Pedidos y reservaciones</span></div>
+        <h3>Carnitas El Cazo de Oro</h3>
+        <p>Un puesto de carnitas que recibe pedidos y reservaciones sin contestar el teléfono.</p>
+        <ul><li>Abierto o cerrado en vivo</li><li>Carrito: recoger, a domicilio o en el local</li><li>Reservaciones con día y hora</li><li>Reseñas, galería y cómo llegar</li></ul>
+        <div class="ft"><small>Restaurante</small><a class="see" href="../proyectos/carnitas-el-cazo-de-oro/index.html" target="_blank" rel="noopener">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-c="comida">
+      <a class="shot" href="../proyectos/pizzeria-bambino/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="capturas/pizzeria-bambino.jpg" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="body">
+        <div class="tags"><span class="tag">Pizzería</span><span class="tag">Pedidos a domicilio</span></div>
+        <h3>Pizzería Bambino</h3>
+        <p>Pizzería de barrio con paquetes y pedido armado para WhatsApp.</p>
+        <ul><li>Paquetes y promociones con foto</li><li>Elige ingredientes y arma tu pedido</li><li>Recuerda los datos del cliente</li><li>Horario y ubicación</li></ul>
+        <div class="ft"><small>Restaurante</small><a class="see" href="../proyectos/pizzeria-bambino/index.html" target="_blank" rel="noopener">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-c="comida">
+      <a class="shot" href="../proyectos/pizzeria-fuoco/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="capturas/pizzeria-fuoco.jpg" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="body">
+        <div class="tags"><span class="tag">Pizzería</span><span class="tag">Página de una sección</span></div>
+        <h3>Pizzería Fuoco</h3>
+        <p>Pizzería de horno de leña: carta, historia y pedido en una sola página.</p>
+        <ul><li>Carta con precios</li><li>Sección del horno y la masa</li><li>Pedido a domicilio</li></ul>
+        <div class="ft"><small>Restaurante</small><a class="see" href="../proyectos/pizzeria-fuoco/index.html" target="_blank" rel="noopener">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-c="servicios">
+      <a class="shot" href="../proyectos/estetica-marisol/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="capturas/estetica-marisol.jpg" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="body">
+        <div class="tags"><span class="tag">Estética</span><span class="tag hot">Citas por WhatsApp</span></div>
+        <h3>Estética Marisol</h3>
+        <p>Una estética familiar que agenda sus citas desde la página.</p>
+        <ul><li>Servicios para damas, caballeros y niños</li><li>Cita con servicio, día y hora</li><li>Ubicación con mapa</li></ul>
+        <div class="ft"><small>Servicios</small><a class="see" href="../proyectos/estetica-marisol/index.html" target="_blank" rel="noopener">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-c="servicios">
+      <a class="shot" href="../proyectos/vigia-seguridad/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="capturas/vigia-seguridad.jpg" alt="" loading="lazy" width="1280" height="800"></a>
+      <div class="body">
+        <div class="tags"><span class="tag">Seguridad</span><span class="tag">Cotizaciones</span></div>
+        <h3>VIGÍA Tecnología &amp; Seguridad</h3>
+        <p>Instaladores de cámaras, redes y obra eléctrica, con imagen de empresa grande.</p>
+        <ul><li>Catálogo de servicios con filtros</li><li>Ficha técnica de cada servicio</li><li>Formulario de cotización a WhatsApp</li></ul>
+        <div class="ft"><small>Servicios</small><a class="see" href="../proyectos/vigia-seguridad/index.html" target="_blank" rel="noopener">Ver página <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="card" data-c="app">
+      <div class="shot"><img src="capturas/la-chispita.jpg" alt="Tienda en línea de La Chispita con ofertas y productos destacados" loading="lazy" width="1280" height="800"></div>
+      <div class="body">
+        <div class="tags"><span class="tag hot">App en uso</span><span class="tag">Tienda en línea</span></div>
+        <h3>La Chispita · Papelería y bisutería</h3>
+        <p>Tienda en línea real de un negocio familiar. Se instala en el celular como app.</p>
+        <ul><li>Catálogo con buscador y ofertas automáticas</li><li>Carrito con recoger o entrega a domicilio</li><li>Modo administrador con PIN: precios, fotos y agotados</li><li>Registro rápido de productos con código</li></ul>
+        <div class="ft"><small>Tienda en línea</small><a class="see" href="https://wa.me/529996592548?text=Hola%2C%20quiero%20ver%20la%20demostraci%C3%B3n%20de%20la%20tienda%20en%20l%C3%ADnea" target="_blank" rel="noopener">Pedir demostración <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="note">Por respeto a cada negocio, en las muestras de restaurantes, estética y seguridad los nombres, teléfonos y direcciones son de ejemplo, y sus botones de WhatsApp te llevan conmigo. La Chispita es una tienda familiar real.</p>
+
+  <div class="cta">
+    <h2>¿Quieres una así para <span>tu negocio?</span></h2>
+    <a class="btn" href="https://wa.me/529996592548?text=Hola%2C%20vi%20tus%20proyectos%20y%20me%20interesa%20una%20p%C3%A1gina%20para%20mi%20negocio" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+  </div>
+</div></main>
+
+<footer><div class="w">WhatsApp 999 659 2548 · Cotización sin costo</div></footer>
+
+<script>
+const btns=[...document.querySelectorAll('.filters button')],cards=[...document.querySelectorAll('.card')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  cards.forEach(c=>c.hidden=!(b.dataset.f==='todos'||c.dataset.c===b.dataset.f));
+}));
+</script>
+</body>
+</html>
