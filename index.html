@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proyectos y precios</title>
+<title>Wagner Web · Páginas web para negocios en Mérida</title>
+<meta name="description" content="Wagner Web: páginas web, publicidad y herramientas para negocios de Mérida, Yucatán. Proyectos reales, precios claros y cotización gratis por WhatsApp.">
+<meta name="claude:search" content="Página principal de Wagner Web, servicio de páginas web para negocios en Mérida: tres proyectos reales destacados (pizzería, carnitas y tienda en línea), paquetes Básico, Negocio, Pro y mensualidad con precios, cómo trabaja, preguntas frecuentes y contacto por WhatsApp. Incluye la galería completa de siete proyectos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +14,7 @@
    PICTURE: tres pantallas de proyectos reales de muestra, dibujadas en CSS
    COLOUR and TYPE: negro profundo, blanco, un naranja eléctrico; Archivo + Inter
    LAYOUT: portada, proyectos, paquetes, proceso, preguntas, contacto */
-:root{color-scheme:dark;--bg:#07080a;--s:#0f1114;--s2:#15181d;--line:#23272e;--line2:#30353d;--t:#f5f6f7;--m:#a3a9b3;--d:#737a85;--a:#ff5a1f}
+:root{color-scheme:dark;--ease:cubic-bezier(.23,1,.32,1);--bg:#07080a;--s:#0f1114;--s2:#15181d;--line:#23272e;--line2:#30353d;--t:#f5f6f7;--m:#a3a9b3;--d:#737a85;--a:#ff5a1f}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--t);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
@@ -21,14 +23,16 @@ a{color:inherit}
 h1,h2,h3,.f{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.02em}
 nav{position:sticky;top:0;z-index:5;background:rgba(7,8,10,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font-family:"Archivo";font-weight:900;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--a)}
+.logo{text-decoration:none;display:flex;align-items:center;gap:2px}
+.logo svg{flex:none}
+.logo span{display:flex;flex-direction:column;font:900 15px/15px "Archivo",sans-serif;letter-spacing:-.02em}
 .links{display:flex;gap:22px;font-size:15px;color:var(--m)}
-.links a{text-decoration:none}.links a:hover{color:var(--t)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Archivo";font-weight:800;font-size:16px;text-decoration:none;border-radius:12px;padding:13px 20px;min-height:44px;transition:.15s}
+.links a{text-decoration:none;transition:color 160ms ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Archivo";font-weight:800;font-size:16px;text-decoration:none;border-radius:12px;padding:13px 20px;min-height:44px;transition:transform 160ms var(--ease),background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+.btn:active{transform:scale(.97)}
 .btn svg{width:19px;height:19px}
-.bp{background:var(--a);color:#0a0a0a}.bp:hover{background:#ff7240}
-.bg{border:1.5px solid var(--line2)}.bg:hover{border-color:var(--t)}
+.bp{background:var(--a);color:#0a0a0a}
+.bg{border:1.5px solid var(--line2)}
 header{position:relative;padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px);background:radial-gradient(800px 480px at 90% 0,rgba(255,90,31,.16),transparent 60%)}
 header h1{font-weight:900;font-size:clamp(38px,6.2vw,72px);line-height:1;max-width:15ch;text-wrap:balance}
 header h1 span{color:var(--a)}
@@ -41,11 +45,9 @@ section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
 .sh p{color:var(--m);max-width:46ch}
 /* proyectos */
 .pj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:var(--s);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-.card:hover{border-color:var(--line2);transform:translateY(-3px)}
-.shot{aspect-ratio:4/3;padding:18px 18px 0;background:var(--s2);border-bottom:1px solid var(--line);overflow:hidden}
-.scr{height:100%;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.bar{height:18px;background:#1d2026;display:flex;gap:5px;align-items:center;padding:0 8px}.bar b{width:6px;height:6px;border-radius:50%;background:#3a3f48}
+.card{background:var(--s);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color 200ms ease}
+.shot{display:block;aspect-ratio:16/10;background:var(--s2);border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 400ms var(--ease)}
 .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pill{align-self:flex-start;font-size:13px;font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:var(--m)}
 .pill.hot{background:var(--a);color:#0a0a0a;border-color:var(--a)}
@@ -53,24 +55,13 @@ section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
 .card p{color:var(--m);font-size:15px}
 .card ul{list-style:none;font-size:14px;color:var(--m);display:grid;gap:4px}
 .card li::before{content:"✓ ";color:var(--a);font-weight:700}
-.card .ft{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.card .ft{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;column-gap:12px;row-gap:0;flex-wrap:wrap;border-top:1px solid var(--line)}
 .price{font-family:"Archivo";font-weight:900;font-size:24px;white-space:nowrap}
 .price small{font-size:13px;color:var(--d);font-weight:500;font-family:"Inter"}
-.see{font-weight:700;font-size:15px;color:var(--a);text-decoration:none;white-space:nowrap}
-/* mini previews */
-.tac{background:#1a0d08;height:calc(100% - 18px);padding:14px}
-.tac .h{font:900 17px "Archivo";color:#ffd23f}.tac .s{height:6px;width:60%;background:#5a3a2a;border-radius:3px;margin:8px 0 12px}
-.tac .m{display:grid;gap:6px}.tac .m div{height:16px;border-radius:4px;background:#2a160e;display:flex;justify-content:flex-end;padding-right:6px;font:700 10px "Inter";color:#ffd23f;align-items:center}
-.tac .b{margin-top:12px;height:22px;width:55%;border-radius:6px;background:#e63b2e}
-.bar2{background:#f2efe9;height:calc(100% - 18px);padding:12px}
-.bar2 .n{display:flex;justify-content:space-between}.bar2 .n i{width:44px;height:8px;background:#111;border-radius:2px}.bar2 .n u{display:flex;gap:4px}.bar2 .n u b{width:18px;height:6px;background:#bbb;border-radius:2px}
-.bar2 .hero{margin-top:10px;height:44%;border-radius:6px;background:linear-gradient(135deg,#111 0 60%,#c9a227 60%);display:flex;align-items:end;padding:8px;font:900 15px "Archivo";color:#fff}
-.bar2 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.bar2 .g b{height:34px;border-radius:5px;background:#d9d4ca}.bar2 .g b:nth-child(2){background:#111}
-.ab{background:#0e1a14;height:calc(100% - 18px);display:grid;grid-template-columns:28% 1fr}
-.ab .sd{background:#0a130e;padding:10px 8px;display:grid;gap:6px;align-content:start}.ab .sd b{height:8px;border-radius:3px;background:#1f3a2b}.ab .sd b:first-child{background:#2ecc71}
-.ab .mn{padding:10px;display:grid;gap:8px;align-content:start}
-.ab .k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ab .k b{height:30px;border-radius:5px;background:#16291f;border:1px solid #1f3a2b}
-.ab .ch{height:60px;border-radius:5px;background:#16291f;display:flex;align-items:end;gap:4px;padding:6px}.ab .ch i{flex:1;background:#2ecc71;border-radius:2px}
+.see{font-weight:700;font-size:15px;color:var(--a);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.all{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:16px 16px 16px 22px}
+.all p{color:var(--m);font-size:15px;max-width:60ch}
+.card ul{margin-top:2px}
 /* paquetes */
 .pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .p{background:var(--s);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
@@ -94,7 +85,7 @@ section{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
 /* faq */
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 details{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary{cursor:pointer;min-height:28px;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::after{content:"+";color:var(--a);font-weight:800;font-size:20px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{color:var(--m);margin-top:10px;font-size:15px}
@@ -104,11 +95,18 @@ details p{color:var(--m);margin-top:10px;font-size:15px}
 .cta h2 span{color:var(--a)}
 .cta p{color:#3a3f47;margin-top:12px;font-size:17px}
 .cta .col{display:grid;gap:10px}
-.cta .bk{background:#0a0a0a;color:#fff}.cta .bk:hover{background:var(--a);color:#0a0a0a}
+.cta .bk{background:#0a0a0a;color:#fff}
 .cta small{text-align:center;color:#5b616b;font-size:14px}
 footer{padding:28px 0 40px;color:var(--d);font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 :focus-visible{outline:2px solid var(--a);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .links a:hover{color:var(--t)}
+  .bp:hover{background:#ff7240}.bg:hover{border-color:var(--t)}
+  .cta .bk:hover{background:var(--a);color:#0a0a0a}
+  .card:hover{border-color:var(--line2)}
+  .card:hover .shot img{transform:scale(1.02)}
+}
 @media(max-width:980px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pj{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:720px){.links{display:none}.pj,.pk,.extra,.faq,.cta{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -116,7 +114,7 @@ footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </head>
 <body>
 <nav><div class="w">
-  <a class="logo" href="#inicio"><i></i>Tu negocio en línea</a>
+  <a class="logo" href="#inicio" aria-label="Wagner Web, inicio"><svg aria-hidden="true" width="34" height="28" viewBox="0 0 120 100"><path d="M10 12 L32 88 L60 38 L88 88 L110 12" fill="none" stroke="#ff5a1f" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(66 52)" d="M0 0 L0 36 L9.5 27.5 L16 41 L22.5 38 L16 24.5 L28 24.5 Z" fill="#f5f6f7" stroke="#07080a" stroke-width="4.5" stroke-linejoin="round"/></svg><span aria-hidden="true"><b>agner</b><b>eb</b></span></a>
   <div class="links"><a href="#proyectos">Proyectos</a><a href="#paquetes">Precios</a><a href="#proceso">Cómo trabajo</a></div>
   <a class="btn bp" href="https://wa.me/529996592548?text=Hola%2C%20vi%20tus%20proyectos%20y%20me%20interesa%20para%20mi%20negocio" target="_blank" rel="noopener">Cotizar</a>
 </div></nav>
@@ -132,35 +130,42 @@ footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </div></header>
 
 <section id="proyectos"><div class="w">
-  <div class="sh"><h2>Proyectos de muestra</h2><p>Tres ejemplos, uno por paquete, para que veas lo que puedes tener. Ábrelos y navégalos como si fueran tuyos.</p></div>
+  <div class="sh"><h2>Proyectos reales</h2><p>Uno por paquete, para que veas lo que te llevas. Ábrelos y úsalos como si fueras cliente.</p></div>
   <div class="pj">
     <article class="card">
-      <div class="shot"><div class="scr"><div class="bar"><b></b><b></b><b></b></div><div class="tac"><div class="h">TACOS DON BETO</div><div class="s"></div><div class="m"><div>$18</div><div>$22</div><div>$25</div><div>$90</div></div><div class="b"></div></div></div></div>
+      <a class="shot" href="proyectos/pizzeria-fuoco/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="muestras/capturas/pizzeria-fuoco.jpg" alt="" loading="lazy" width="1280" height="800"></a>
       <div class="body">
         <span class="pill">Paquete Básico</span>
-        <h3>Taquería de barrio</h3>
-        <p>Una sola página con menú, horario, ubicación y botón para pedir por WhatsApp.</p>
-        <div class="ft"><span class="price">$2,000</span><a class="see" href="demos/basico.html">Ver página →</a></div>
+        <h3>Pizzería Fuoco</h3>
+        <p>Una sola página con su carta, su historia y pedido a domicilio.</p>
+        <ul><li>Carta con precios</li><li>Horario y ubicación</li><li>Pedido directo por WhatsApp</li></ul>
+        <div class="ft"><span class="price">$2,000</span><a class="see" href="proyectos/pizzeria-fuoco/index.html" target="_blank" rel="noopener">Ver página →</a></div>
       </div>
     </article>
     <article class="card">
-      <div class="shot"><div class="scr"><div class="bar"><b></b><b></b><b></b></div><div class="bar2"><div class="n"><i></i><u><b></b><b></b><b></b></u></div><div class="hero">BARBERÍA NORTE</div><div class="g"><b></b><b></b><b></b></div></div></div></div>
+      <a class="shot" href="proyectos/carnitas-el-cazo-de-oro/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="muestras/capturas/carnitas-el-cazo-de-oro.jpg" alt="" loading="lazy" width="1280" height="800"></a>
       <div class="body">
         <span class="pill hot">Paquete Negocio · el más pedido</span>
-        <h3>Barbería con citas</h3>
-        <p>Página completa con servicios y precios, galería, citas por WhatsApp y 4 carteles para redes.</p>
-        <div class="ft"><span class="price">$4,500</span><a class="see" href="demos/negocio.html">Ver página →</a></div>
+        <h3>Carnitas El Cazo de Oro</h3>
+        <p>Página completa que recibe pedidos y reservaciones sin contestar el teléfono.</p>
+        <ul><li>Carrito para recoger o a domicilio</li><li>Reservaciones con día y hora</li><li>Galería, reseñas y cómo llegar</li></ul>
+        <div class="ft"><span class="price">$4,500</span><a class="see" href="proyectos/carnitas-el-cazo-de-oro/index.html" target="_blank" rel="noopener">Ver página →</a></div>
       </div>
     </article>
     <article class="card">
-      <div class="shot"><div class="scr"><div class="bar"><b></b><b></b><b></b></div><div class="ab"><div class="sd"><b></b><b></b><b></b><b></b></div><div class="mn"><div class="k"><b></b><b></b><b></b></div><div class="ch"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:95%"></i></div></div></div></div></div>
+      <a class="shot" href="demos/pro.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="muestras/capturas/la-chispita.jpg" alt="" loading="lazy" width="1280" height="800"></a>
       <div class="body">
         <span class="pill">Paquete Pro</span>
-        <h3>Abarrotes con panel de control</h3>
-        <p>Página con catálogo más un panel para llevar ventas, inventario y fiados desde el celular.</p>
-        <div class="ft"><span class="price">desde $8,000</span><a class="see" href="demos/pro.html">Ver proyecto →</a></div>
+        <h3>La Chispita · Tienda en línea</h3>
+        <p>La tienda real de mi familia: catálogo, pedidos y un panel para manejarla desde el celular.</p>
+        <ul><li>Se instala en el celular como app</li><li>Precios, fotos y agotados con PIN</li><li>Registro rápido de productos</li></ul>
+        <div class="ft"><span class="price">desde $8,000</span><a class="see" href="demos/pro.html" target="_blank" rel="noopener">Probar un panel →</a></div>
       </div>
     </article>
+  </div>
+  <div class="all">
+    <p>Tengo más: marisquería, pizzería con pedidos, estética con citas y una empresa de seguridad.</p>
+    <a class="btn bg" href="muestras/index.html">Ver los 7 proyectos →</a>
   </div>
 </div></section>
 
@@ -230,6 +235,6 @@ footer .w{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<footer><div class="w"><span>Tu negocio en línea · Páginas, publicidad y herramientas</span><span>Los proyectos mostrados son ejemplos de muestra.</span></div></footer>
+<footer><div class="w"><span>Wagner Web · Páginas, publicidad y herramientas para negocios en Mérida</span><span>Por respeto a cada negocio, los nombres y datos de contacto de las muestras son de ejemplo.</span></div></footer>
 </body>
 </html>
