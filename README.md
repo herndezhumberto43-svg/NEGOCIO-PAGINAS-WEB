@@ -6,7 +6,7 @@ Páginas web, publicidad y herramientas para negocios. Todas las páginas y apps
 
 | Carpeta | Qué es |
 | --- | --- |
-| `index.html` | **Página principal de Wagner Web**: tres proyectos reales destacados (uno por paquete: Pizzería Fuoco, La Palapa del Puerto y La Chispita), paquetes y precios, cómo trabajo, preguntas y contacto. |
+| `index.html` | **Página principal de Wagner Web**: tres proyectos reales destacados (uno por paquete: Pizzería Fuoco, Estética Marisol y La Chispita), paquetes y precios, cómo trabajo, preguntas y contacto. |
 | `demos/pro.html` | Panel de ejemplo (ventas, inventario y fiados) que se enlaza desde el paquete Pro. |
 | `muestras/` | **Página de muestra** con los 7 proyectos: captura, qué incluye y enlace a cada uno. Se abre con `muestras/index.html`. |
 
