@@ -86,7 +86,7 @@ export const Mitos: React.FC = () => (
         <Myth
           n={2}
           myth="Con Facebook basta"
-          truth="Facebook no te pone en Google cuando alguien busca lo que vendes."
+          truth="En Facebook te pierdes entre publicaciones. Con tu página, el cliente ve tus precios y te escribe directo."
         />
       </TransitionSeries.Sequence>
       {slideT()}
