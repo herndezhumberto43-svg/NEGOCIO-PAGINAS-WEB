@@ -4,4 +4,4 @@ dist
 .env
 
 # Ignore the output video from Git but not videos you import into src/.
-out
+# los videos terminados (out/) sí se guardan, para descargarlos desde GitHub

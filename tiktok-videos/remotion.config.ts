@@ -6,9 +6,14 @@
  */
 
 import { Config } from "@remotion/cli/config";
+import { existsSync } from "node:fs";
 
 Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
-Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell");
+// Solo en el servidor donde se hicieron: usa el Chromium que ya trae. En tu computadora Remotion baja el suyo.
+const localChromium = "/opt/pw-browsers/chromium_headless_shell";
+if (existsSync(localChromium)) {
+  Config.setBrowserExecutable(localChromium);
+}
