@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abarrotes La Esquina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tienda de la colonia, ordenada y al día
+   IDEA: la libreta de fiados convertida en un panel en el celular
+   PICTURE: el panel funcionando: ventas, inventario y fiados
+   COLOUR and TYPE: verde tienda profundo, blanco, amarillo de etiqueta de precio; Archivo + Inter
+   LAYOUT: pestañas Panel / Página de la tienda; el panel abre primero */
+:root{color-scheme:dark;--bg:#08130d;--s:#0f1f16;--s2:#14291d;--line:#1f3a2b;--t:#eefaf2;--m:#9cc2aa;--a:#2ecc71;--y:#ffd23f;--r:#ff6b5a}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+.demo{background:#ff5a1f;color:#0a0a0a;font-size:14px;font-weight:600;padding:9px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo a{color:#0a0a0a}
+.w{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.015em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0}
+.top h1{font-size:24px;font-weight:900}.top h1 span{color:var(--a)}
+.tabs{display:flex;background:var(--s);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{border:0;background:none;color:var(--m);font:600 15px "Inter";padding:10px 16px;border-radius:9px;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--a);color:#062012}
+.v{display:none}.v.on{display:block}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.k{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:18px}
+.k span{color:var(--m);font-size:14px}
+.k b{display:block;font:900 30px "Archivo";margin-top:4px;white-space:nowrap}
+.k.warn b{color:var(--y)}.k.bad b{color:var(--r)}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:14px}
+.pn{background:var(--s);border:1px solid var(--line);border-radius:18px;padding:20px}
+.pn h2{font-size:19px;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pn h2 small{font:500 13px "Inter";color:var(--m)}
+.fr{display:grid;grid-template-columns:1fr 90px;gap:10px}
+label{display:block;font-size:14px;color:var(--m);margin-bottom:6px}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--t);font:16px "Inter";min-height:44px}
+.go{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--a);color:#062012;font:800 16px "Archivo";padding:14px;cursor:pointer;min-height:44px}
+.go:hover{background:#45e087}
+.list{list-style:none;display:grid;gap:2px;margin-top:16px;max-height:260px;overflow:auto}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.list li span{color:var(--m)}
+.list li b{white-space:nowrap}
+.ch{display:flex;align-items:end;gap:8px;height:150px;margin-top:6px}
+.ch div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}
+.ch i{width:100%;background:var(--a);border-radius:6px 6px 2px 2px;opacity:.85}
+.ch div:last-child i{background:var(--y);opacity:1}
+.ch small{color:var(--m);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--m);font-weight:500;font-size:13px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:11px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:#14361f;color:var(--a)}.lo{background:#3a2f0c;color:var(--y)}.out{background:#3a1512;color:var(--r)}
+.ab{border:1px solid var(--line);background:var(--s2);color:var(--t);border-radius:8px;padding:7px 12px;font:600 14px "Inter";cursor:pointer;min-height:36px}
+.ab:hover{border-color:var(--a)}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.sm{color:var(--m);font-size:13px;margin-top:14px}
+/* tienda */
+.hero{border-radius:22px;background:linear-gradient(120deg,#0f2a1b,#163b26);border:1px solid var(--line);padding:clamp(26px,5vw,52px);display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.hero h2{font-size:clamp(34px,5vw,56px);font-weight:900;line-height:1}
+.hero h2 span{color:var(--y)}
+.hero p{color:var(--m);margin-top:12px;font-size:18px}
+.cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.pr{background:var(--s);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pr .ic{height:70px;border-radius:12px;background:var(--s2);display:grid;place-items:center}
+.pr .ic svg{width:40px;height:40px}
+.pr b{font-size:15px}.pr .p{font:900 20px "Archivo";color:var(--y)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:#fff;color:#111;padding:14px 20px;border-radius:12px;font-weight:600;max-width:92vw;transition:.3s}
+.toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+@media(max-width:900px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.row3{grid-template-columns:minmax(0,1fr)}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Proyecto de muestra · Paquete Pro · desde $8,000 · Pruébalo: registra una venta o un abono</span><a href="../index.html">← Volver a proyectos</a></div>
+<div class="w">
+  <div class="top">
+    <h1>Abarrotes <span>La Esquina</span></h1>
+    <div class="tabs" role="tablist"><button class="on" data-v="panel">Panel de control</button><button data-v="tienda">Página de la tienda</button></div>
+  </div>
+
+  <div class="v on" id="panel">
+    <div class="kp">
+      <div class="k"><span>Ventas de hoy</span><b id="kv">$0</b></div>
+      <div class="k"><span>Tickets hoy</span><b id="kt">0</b></div>
+      <div class="k bad"><span>Fiados por cobrar</span><b id="kf">$0</b></div>
+      <div class="k warn"><span>Por agotarse</span><b id="ka">0</b></div>
+    </div>
+    <div class="grid">
+      <div class="pn">
+        <h2>Registrar venta</h2>
+        <div class="fr">
+          <div><label for="ps">Producto</label><select id="ps"></select></div>
+          <div><label for="pq">Cant.</label><input id="pq" type="number" min="1" value="1" inputmode="numeric"></div>
+        </div>
+        <label for="pc" style="margin-top:12px">Cliente (si es fiado)</label>
+        <select id="pc"><option value="">Pagó de contado</option></select>
+        <button class="go" id="sell">Guardar venta</button>
+        <ul class="list" id="sales"></ul>
+      </div>
+      <div class="pn">
+        <h2>Ventas de la semana <small>en pesos</small></h2>
+        <div class="ch" id="ch"></div>
+        <h2 style="margin-top:22px">Inventario <small>se descuenta solo al vender</small></h2>
+        <div style="overflow-x:auto"><table><thead><tr><th>Producto</th><th class="n">Precio</th><th class="n">Hay</th><th class="n">Estado</th></tr></thead><tbody id="inv"></tbody></table></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="pn">
+        <h2>Fiados <small>quién debe y cuánto</small></h2>
+        <table><tbody id="fi"></tbody></table>
+      </div>
+      <div class="pn">
+        <h2>Lo que te ahorra</h2>
+        <ul class="list" style="max-height:none;margin-top:0">
+          <li>Sabes cuánto vendiste sin hacer cuentas <span>✓</span></li>
+          <li>Ves qué se está acabando antes de que falte <span>✓</span></li>
+          <li>Los fiados quedan anotados, sin libreta <span>✓</span></li>
+          <li>Lo usas desde tu celular, en el mostrador <span>✓</span></li>
+        </ul>
+        <p class="sm">Datos de ejemplo. Al recargar la página vuelven a empezar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="v" id="tienda">
+    <div class="hero">
+      <div><h2>Todo lo de tu casa, <span>a la vuelta.</span></h2><p>Abarrotes, refrescos, botanas y artículos de limpieza. Pide por WhatsApp y te lo llevamos en la colonia.</p><button class="go" style="max-width:280px" id="pedir">Pedir por WhatsApp</button></div>
+      <div class="kp" style="grid-template-columns:1fr 1fr"><div class="k"><span>Abierto</span><b style="font-size:22px">7am – 10pm</b></div><div class="k"><span>Envío</span><b style="font-size:22px">Gratis +$200</b></div></div>
+    </div>
+    <h2 style="margin-top:28px;font-size:26px">Productos</h2>
+    <div class="cat" id="cat"></div>
+  </div>
+</div>
+<div style="height:40px"></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const mx=n=>'$'+n.toLocaleString('es-MX');
+const P=[{n:"Refresco 2 L",p:38,q:24},{n:"Leche 1 L",p:28,q:6},{n:"Huevo (kg)",p:52,q:9},{n:"Tortillas (kg)",p:24,q:15},{n:"Pan de caja",p:48,q:3},{n:"Frijol (kg)",p:40,q:12},{n:"Jabón de ropa",p:35,q:0},{n:"Galletas",p:18,q:30}];
+const F=[{n:"Doña Mary",d:185},{n:"Don Chucho",d:320},{n:"Lupita",d:90}];
+const S=[];const week=[2150,1890,2420,2010,2780,3100];
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const st=q=>q===0?'<span class="tag out">Agotado</span>':q<=6?'<span class="tag lo">Pocos</span>':'<span class="tag ok">Bien</span>';
+const draw=()=>{
+  const tot=S.reduce((a,s)=>a+s.t,0);
+  $('kv').textContent=mx(tot);$('kt').textContent=S.length;
+  $('kf').textContent=mx(F.reduce((a,f)=>a+f.d,0));
+  $('ka').textContent=P.filter(p=>p.q<=6).length;
+  $('ps').innerHTML=P.map((p,i)=>`<option value="${i}" ${p.q===0?'disabled':''}>${p.n} · ${mx(p.p)}${p.q===0?' (agotado)':''}</option>`).join('');
+  $('inv').innerHTML=P.map(p=>`<tr><td>${p.n}</td><td class="n">${mx(p.p)}</td><td class="n">${p.q}</td><td class="n">${st(p.q)}</td></tr>`).join('');
+  $('fi').innerHTML=F.map((f,i)=>`<tr><td>${f.n}</td><td class="n"><b>${mx(f.d)}</b></td><td class="n"><button class="ab" data-i="${i}" ${f.d===0?'disabled':''}>Abonar $50</button></td></tr>`).join('');
+  $('sales').innerHTML=S.length?S.slice().reverse().map(s=>`<li><span>${s.h} · ${s.q} × ${s.n}${s.c?' · fiado a '+s.c:''}</span><b>${mx(s.t)}</b></li>`).join(''):'<li><span>Aún no hay ventas hoy. Registra la primera.</span></li>';
+  const all=week.concat([tot]);const mxv=Math.max(...all,1);const d=['Lun','Mar','Mié','Jue','Vie','Sáb','Hoy'];
+  $('ch').innerHTML=all.map((v,i)=>`<div><i style="height:${Math.max(4,v/mxv*120)}px" title="${mx(v)}"></i><small>${d[i]}</small></div>`).join('');
+};
+$('pc').innerHTML+=F.map(f=>`<option>${f.n}</option>`).join('');
+$('sell').addEventListener('click',()=>{
+  const p=P[+$('ps').value];const q=Math.max(1,parseInt($('pq').value)||1);
+  if(!p||p.q===0)return toast('Ese producto está agotado.');
+  if(q>p.q)return toast('Solo quedan '+p.q+' de '+p.n+'.');
+  p.q-=q;const t=q*p.p;const c=$('pc').value;
+  if(c){F.find(f=>f.n===c).d+=t}
+  const now=new Date();S.push({n:p.n,q,t,c,h:now.getHours()+':'+String(now.getMinutes()).padStart(2,'0')});
+  draw();$('pq').value=1;toast(c?'Venta guardada como fiado de '+c+'.':'Venta guardada: '+mx(t));
+});
+$('fi').addEventListener('click',e=>{const b=e.target.closest('.ab');if(!b)return;const f=F[+b.dataset.i];f.d=Math.max(0,f.d-50);draw();toast('Abono registrado. '+f.n+' debe '+mx(f.d)+'.')});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v))}));
+$('cat').innerHTML=P.map(p=>`<div class="pr"><div class="ic"><svg viewBox="0 0 40 40"><rect x="10" y="6" width="20" height="30" rx="5" fill="#2ecc71" opacity=".35"/><rect x="13" y="14" width="14" height="10" rx="2" fill="#ffd23f"/></svg></div><b>${p.n}</b><span class="p">${mx(p.p)}</span></div>`).join('');
+$('pedir').addEventListener('click',()=>toast('En tu página, esto abre tu WhatsApp con el pedido.'));
+draw();
+}
+</script>
+</body>
+</html>

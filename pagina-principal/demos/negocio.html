@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbería Norte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: barbería clásica, segura y limpia
+   IDEA: el poste de barbero y la silla de cuero
+   PICTURE: silla de barbero con poste dibujados en SVG
+   COLOUR and TYPE: hueso, negro y dorado; Oswald + Inter
+   LAYOUT: menú, portada, servicios, trabajos, equipo, horario, citas */
+:root{--bg:#f2efe9;--ink:#111;--m:#55524c;--line:#d9d4ca;--g:#b8901a;--dk:#111}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+.demo{background:#ff5a1f;color:#0a0a0a;font-size:14px;font-weight:600;padding:9px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo a{color:#0a0a0a}
+.w{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3,.logo{font-family:"Oswald",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+nav{position:sticky;top:0;z-index:4;background:rgba(242,239,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:62px;gap:14px}
+.logo{font-size:22px;font-weight:700}
+.logo span{color:var(--g)}
+.nl{display:flex;gap:22px;font-weight:500;font-size:15px}
+.nl a{color:var(--m);text-decoration:none}.nl a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--dk);color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font-size:16px;min-height:44px;font-family:inherit}
+.btn:hover{background:var(--g);color:#111}
+.hero{background:var(--dk);color:#fff}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(48px,7.5vw,92px);font-weight:700}
+.hero h1 span{color:var(--g)}
+.hero p{color:#bdb8ad;font-size:19px;margin-top:16px;max-width:36ch}
+.hero .btn{background:var(--g);color:#111;margin-top:26px}.hero .btn:hover{background:#fff}
+.hero svg{width:100%;height:auto}
+section{padding:clamp(48px,7vw,84px) 0}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:28px}
+.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.s{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.s h3{font-size:22px;font-weight:500}
+.s p{color:var(--m);font-size:15px}
+.s .r{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.s .r b{font-family:"Oswald";font-size:26px}
+.s .r small{color:var(--m);font-weight:500}
+.dark{background:var(--dk);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ph{aspect-ratio:3/4;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:end;padding:14px;font-weight:600;font-size:14px}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph span{position:relative;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:999px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tm{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--dk);color:var(--g);display:grid;place-items:center;font:700 24px "Oswald";flex:none}
+.tm b{display:block;font-size:17px}.tm span{color:var(--m);font-size:14px}
+.hr{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.tbl td{padding:14px 18px;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border:0;color:var(--m)}
+.book{background:var(--dk);color:#fff;border-radius:22px;padding:30px}
+.book h3{font-size:32px;font-weight:700}.book p{color:#bdb8ad;margin:10px 0 20px}
+.book label{display:block;font-size:14px;color:#bdb8ad;margin:12px 0 6px}
+.book select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #333;background:#1b1b1b;color:#fff;font:16px "Inter"}
+.book .btn{width:100%;margin-top:20px;background:var(--g);color:#111}
+footer{padding:28px 0;text-align:center;color:var(--m);font-size:14px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:#111;color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;max-width:92vw;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(max-width:860px){.sv,.team{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.hr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.nl{display:none}.hero .w,.sv,.team{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Proyecto de muestra · Paquete Negocio · $4,500</span><a href="../index.html">← Volver a proyectos</a></div>
+<nav><div class="w"><span class="logo">Barbería <span>Norte</span></span><div class="nl"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#citas">Citas</a></div><button class="btn wa">Agendar</button></div></nav>
+
+<div class="hero"><div class="w">
+  <div>
+    <h1>Corte clásico, <span>trato de casa.</span></h1>
+    <p>Cortes, barba y afeitado con navaja. Agenda tu cita y llega directo a la silla, sin esperar.</p>
+    <button class="btn wa">Agendar por WhatsApp</button>
+  </div>
+  <svg viewBox="0 0 400 320" aria-hidden="true">
+    <rect x="300" y="30" width="34" height="230" rx="17" fill="#fff"/>
+    <clipPath id="c"><rect x="300" y="30" width="34" height="230" rx="17"/></clipPath>
+    <g clip-path="url(#c)"><g fill="#c0392b"><path d="M290 60l60-40v22l-60 40z"/><path d="M290 120l60-40v22l-60 40z"/><path d="M290 180l60-40v22l-60 40z"/><path d="M290 240l60-40v22l-60 40z"/></g><g fill="#1f4e9c"><path d="M290 90l60-40v12l-60 40z"/><path d="M290 150l60-40v12l-60 40z"/><path d="M290 210l60-40v12l-60 40z"/></g></g>
+    <rect x="294" y="18" width="46" height="16" rx="8" fill="#b8901a"/><rect x="294" y="256" width="46" height="16" rx="8" fill="#b8901a"/>
+    <ellipse cx="150" cy="300" rx="120" ry="12" fill="#000" opacity=".5"/>
+    <rect x="140" y="230" width="20" height="60" fill="#444"/><rect x="95" y="284" width="110" height="10" rx="5" fill="#666"/>
+    <rect x="70" y="60" width="150" height="110" rx="26" fill="#6b2d1c"/><rect x="80" y="70" width="130" height="92" rx="20" fill="#8a3a24"/>
+    <rect x="60" y="160" width="170" height="60" rx="20" fill="#6b2d1c"/><rect x="70" y="164" width="150" height="40" rx="16" fill="#8a3a24"/>
+    <rect x="40" y="150" width="30" height="16" rx="8" fill="#b8901a"/><rect x="220" y="150" width="30" height="16" rx="8" fill="#b8901a"/>
+    <rect x="120" y="216" width="60" height="20" rx="6" fill="#b8901a"/>
+  </svg>
+</div></div>
+
+<section id="servicios"><div class="w">
+  <h2>Servicios</h2>
+  <div class="sv" id="sv"></div>
+</div></section>
+
+<section id="trabajos" class="dark"><div class="w">
+  <h2>Nuestros trabajos</h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section><div class="w">
+  <h2>El equipo</h2>
+  <div class="team">
+    <div class="tm"><div class="av">JR</div><div><b>Jorge R.</b><span>Fades y diseños</span></div></div>
+    <div class="tm"><div class="av">LM</div><div><b>Luis M.</b><span>Barba y navaja</span></div></div>
+    <div class="tm"><div class="av">AC</div><div><b>Andrés C.</b><span>Cortes clásicos y niños</span></div></div>
+  </div>
+</div></section>
+
+<section id="citas"><div class="w hr">
+  <div>
+    <h2>Horario</h2>
+    <table class="tbl"><tbody>
+      <tr><td>Lunes a viernes</td><td>10:00 – 20:00</td></tr>
+      <tr><td>Sábado</td><td>9:00 – 18:00</td></tr>
+      <tr><td>Domingo</td><td>Cerrado</td></tr>
+    </tbody></table>
+  </div>
+  <form class="book" id="f">
+    <h3>Agenda tu cita</h3>
+    <p>Elige el servicio y la hora, y te confirmamos por WhatsApp.</p>
+    <label for="sel1">Servicio</label><select id="sel1"></select>
+    <label for="sel2">Día</label><select id="sel2"><option>Hoy</option><option>Mañana</option><option>Sábado</option></select>
+    <button class="btn" type="submit">Enviar por WhatsApp</button>
+  </form>
+</div></section>
+<footer>Barbería Norte · Negocio de ejemplo</footer>
+<div class="toast" id="toast">En tu página, esto abre tu WhatsApp con la cita ya escrita.</div>
+<script>
+{
+const sv=[["Corte clásico","Tijera y máquina, con lavado","$150","40 min"],["Fade","Degradado a tu gusto","$180","45 min"],["Barba","Perfilado con toalla caliente","$120","30 min"],["Corte + barba","El combo más pedido","$250","70 min"],["Afeitado con navaja","Afeitado tradicional completo","$160","35 min"],["Corte de niño","Hasta 12 años","$120","30 min"]];
+document.getElementById('sv').innerHTML=sv.map(s=>`<div class="s"><h3>${s[0]}</h3><p>${s[1]}</p><div class="r"><b>${s[2]}</b><small>${s[3]}</small></div></div>`).join('');
+document.getElementById('sel1').innerHTML=sv.map(s=>`<option>${s[0]} · ${s[2]}</option>`).join('');
+const cols=[["#2a2a2a","#b8901a"],["#3a2a1e","#d9c9a8"],["#1e2a33","#9fb3c8"],["#2a1e1e","#c0392b"]];
+const lab=["Fade alto","Barba perfilada","Corte clásico","Navaja"];
+document.getElementById('gal').innerHTML=cols.map((c,i)=>`<div class="ph"><svg viewBox="0 0 120 160" preserveAspectRatio="xMidYMid slice"><rect width="120" height="160" fill="${c[0]}"/><circle cx="60" cy="62" r="30" fill="${c[1]}" opacity=".9"/><path d="M30 62a30 30 0 0 1 60 0v-8a30 30 0 0 0-60 0z" fill="#111"/><rect x="25" y="100" width="70" height="70" rx="30" fill="${c[1]}" opacity=".6"/></svg><span>${lab[i]}</span></div>`).join('');
+const t=document.getElementById('toast');let h;
+const show=()=>{t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),2800)};
+document.querySelectorAll('.wa').forEach(b=>b.addEventListener('click',show));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();show()});
+}
+</script>
+</body>
+</html>
