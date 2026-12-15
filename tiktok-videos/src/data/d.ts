@@ -1,0 +1,137 @@
+import type { VideoSpec } from "../engine/types";
+
+export const D: VideoSpec[] = [
+  {
+    id: "34-lavanderia", title: "Lavandería", theme: "limpio",
+    caption: "Recolección y entrega de ropa con un mensaje 🧺 Comenta LAVANDERÍA.",
+    tags: "#lavanderia #tintoreria #lavado #servicioadomicilio #negociolocal #emprendedores",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🧺", text: "Nadie quiere cargar la ropa sucia. *Recógela tú.*", say: "Nadie quiere cargar la ropa sucia por la calle. Ofrece recogerla tú." },
+      { type: "site", name: "Lava Express", emoji: "🫧", tagline: "Lavado por kilo, planchado y tintorería. Recogemos a domicilio.", cta: "Pedir recolección", items: [["🧺", "Lavado por kilo", "$25/kg"], ["👔", "Planchado por pieza", "$15"], ["🛏️", "Edredón", "$120"], ["🚚", "Recolección", "Gratis +5 kg"]], label: "Pide *sin salir*", say: "En tu página: precio por kilo, planchado, edredones y un botón para pedir recolección." },
+      { type: "steps", title: "Así funciona:", steps: ["Pide recolección", "Pasas por la ropa", "Lavas y doblas", "*Se la entregas*"], say: "El cliente pide, pasas por la ropa, la lavas y se la entregas doblada. Cliente fijo." },
+      { type: "notif", title: "Avisos *automáticos:*", notifs: [["WhatsApp", "Tu ropa ya está lista 🧺"], ["WhatsApp", "Vamos en camino con tu pedido 🚚"]], say: "Y le avisas por WhatsApp cuando su ropa está lista o va en camino." },
+      { type: "cta", word: "LAVANDERÍA", line: "y te armo tu página con pedidos.", say: "Comenta LAVANDERÍA y te armo tu página con pedidos." },
+    ],
+  },
+  {
+    id: "35-farmacia", title: "Farmacia", theme: "farmacia",
+    caption: "Que tus vecinos sepan si tienes su medicamento antes de salir 💊 Comenta FARMACIA.",
+    tags: "#farmacia #medicamentos #farmaciadebarrio #salud #servicioadomicilio #negociolocal",
+    scenes: [
+      { type: "hook", text: "“¿Tendrán mi medicamento?” *Que lo sepan antes de salir.*", say: "¿Tendrán mi medicamento? Esa duda hace que el cliente vaya directo a la cadena grande." },
+      { type: "chat", name: "Vecino", msgs: [["c", "¿Tienen losartán de 50?"], ["n", "Sí, ¿cuántas cajas?"], ["c", "Dos. ¿Me las lleva?"], ["n", "Claro, en 20 minutos 🛵"]], say: "Con un botón de WhatsApp en tu página, el vecino pregunta, aparta y hasta se lo llevas." },
+      { type: "list", title: "Tu farmacia *de barrio* gana con:", items: [["🛵", "Entrega a domicilio"], ["🩺", "Consultorio adyacente"], ["🕐", "Horario extendido"], ["🤝", "Trato de confianza"]], say: "Y presume lo que la cadena no tiene: entrega en tu colonia, consultorio, horario extendido y trato de confianza." },
+      { type: "map", title: "Que te encuentren *cerca:*", pins: ["Tu farmacia", "Consultorio", "Mercado"], say: "Y que te encuentren en el mapa cuando alguien busca farmacia cerca." },
+      { type: "cta", word: "FARMACIA", line: "y te digo cómo quedaría la tuya.", say: "Comenta FARMACIA y te digo cómo quedaría la tuya." },
+    ],
+  },
+  {
+    id: "36-ferreteria", title: "Ferretería", theme: "taller",
+    caption: "Tu ferretería con catálogo y pedidos por WhatsApp 🔩 Comenta FERRE.",
+    tags: "#ferreteria #materiales #construccion #herramientas #tlapaleria #negociolocal",
+    scenes: [
+      { type: "hook", style: "slam", text: "¿Tienen / *tornillo* / de tres octavos?", say: "¿Tienen tornillo de tres octavos? ¿Y pintura vinílica? ¿Y cemento?" },
+      { type: "site", name: "Ferretería El Clavo", emoji: "🔩", tagline: "Herramienta, plomería, electricidad y material de construcción.", cta: "Cotizar material", items: [["🔨", "Herramienta", "Ver"], ["🚿", "Plomería", "Ver"], ["💡", "Electricidad", "Ver"], ["🧱", "Cemento y block", "Cotiza"]], label: "Catálogo *por departamento*", say: "Con un catálogo por departamento, el cliente ve lo que tienes antes de ir." },
+      { type: "receipt", title: "LISTA DE MATERIAL", lines: [["Cemento x5", "✓"], ["Varilla 3/8 x10", "✓"], ["Alambre recocido", "✓"], ["Envío a obra", "✓"]], total: "COTIZACIÓN", note: "El maestro de obra te manda la lista completa", say: "Y el maestro de obra te manda su lista completa para cotizar y que se la lleves a la obra." },
+      { type: "text", title: "De tlapalería a *distribuidora.*", body: "Funciona para chicos y grandes.", say: "Funciona igual para la tlapalería de la colonia que para una distribuidora grande." },
+      { type: "cta", word: "FERRE", line: "y te propongo tu catálogo.", say: "Comenta FERRE y te propongo tu catálogo en línea." },
+    ],
+  },
+  {
+    id: "37-oficios", title: "Electricista y plomero", theme: "mapa",
+    caption: "Electricistas, plomeros, albañiles: que los clientes de tu zona te encuentren 🔌 Comenta OFICIO.",
+    tags: "#electricista #plomero #albañil #oficios #servicioshogar #trabajoindependiente",
+    scenes: [
+      { type: "hook", text: "Electricista, plomero, albañil: *¿solo te llaman por recomendación?*", say: "Electricista, plomero, albañil: ¿solo te llaman por recomendación?" },
+      { type: "search", query: "plomero urgente cerca", results: [["Plomería Rápida", "Abierto 24 h · 2 km", "4.7"], ["Servicios del Hogar MX", "Abierto · 3 km", "4.4"]], missing: "Tú", say: "Cuando a alguien se le revienta un tubo, busca en Google: plomero urgente cerca. Y le salen otros." },
+      { type: "grid", title: "Para *todos los oficios:*", items: [["🔌", "Electricistas"], ["🚰", "Plomeros"], ["🧱", "Albañiles"], ["🎨", "Pintores"], ["❄️", "Aires acond."], ["🪚", "Carpinteros"]], say: "Esto sirve para electricistas, plomeros, albañiles, pintores, técnicos de aire acondicionado y carpinteros." },
+      { type: "list", title: "Tu página *chiquita pero poderosa:*", items: [["📸", "Fotos de tus trabajos"], ["🗺️", "Zonas que cubres"], ["⭐", "Reseñas de clientes"], ["📞", "Botón de llamada"]], say: "Una página sencilla con fotos de tus trabajos, las zonas que cubres, reseñas y un botón para llamarte." },
+      { type: "price", name: "Para empezar", price: "$2,000", items: ["Una sección", "Botón de WhatsApp y llamada", "Lista en 5 días"], say: "Con el paquete Básico de dos mil pesos ya la tienes, lista en cinco días." },
+      { type: "cta", word: "OFICIO", line: "y te armo la tuya.", say: "Comenta OFICIO y te armo la tuya." },
+    ],
+  },
+  {
+    id: "38-optica", title: "Óptica", theme: "dental", music: "pop",
+    caption: "Que vean tus armazones antes de ir 👓 Comenta LENTES.",
+    tags: "#optica #lentes #examendelavista #armazones #optometrista #negociolocal",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "👓", text: "¿Tus clientes pueden ver tus *armazones* antes de ir?", say: "¿Tus clientes pueden ver tus armazones antes de ir a la óptica?" },
+      { type: "site", name: "Óptica Visión Clara", emoji: "👓", tagline: "Examen de la vista, armazones y lentes de contacto.", cta: "Agendar examen", items: [["👁️", "Examen de la vista", "Gratis"], ["👓", "Armazón + micas", "Desde $890"], ["🕶️", "Lentes de sol", "Desde $450"], ["🔄", "Lentes de contacto", "Ver"]], label: "Catálogo *con estilo*", say: "Con tu catálogo de armazones, precios desde, y un botón para agendar el examen de la vista." },
+      { type: "calendar", title: "Examen de la vista *agendado:*", day: "Miércoles 10", slots: ["10:00", "11:00", "12:00", "16:00", "17:00", "18:00"], pick: 4, say: "El cliente aparta su examen a la hora que le queda." },
+      { type: "tip", kicker: "Idea", emoji: "📅", text: "Recuérdales su *revisión anual* por WhatsApp.", say: "Y una idea: recuérdale a cada cliente su revisión anual por WhatsApp. Vuelven solos." },
+      { type: "cta", word: "LENTES", line: "y te propongo la página de tu óptica.", say: "Comenta LENTES y te propongo la página de tu óptica." },
+    ],
+  },
+  {
+    id: "39-escuela-idiomas", title: "Escuela de idiomas", theme: "tech",
+    caption: "Inscripciones abiertas, todo el año, desde tu página 🌎 Comenta INGLÉS.",
+    tags: "#escueladeingles #ingles #idiomas #clasesdeingles #aprenderingles #educacion",
+    scenes: [
+      { type: "hook", text: "Inscripciones abiertas *todo el año.* Aunque tú estés en clase.", say: "Inscripciones abiertas todo el año, aunque tú estés dando clase." },
+      { type: "quiz", question: "¿Qué pregunta primero un alumno nuevo?", options: ["¿Cuánto cuesta?", "¿Qué horarios hay?", "Las dos 😅"], answer: 2, say: "Pregunta rápida: ¿qué pregunta primero un alumno nuevo? ¿Cuánto cuesta, qué horarios hay…? Exacto: las dos." },
+      { type: "site", name: "Speak Up Academy", emoji: "🌎", tagline: "Inglés para niños, adolescentes y adultos. Presencial y en línea.", cta: "Clase muestra gratis", items: [["🧒", "Niños 6-12", "$900/mes"], ["🧑", "Adolescentes", "$1,000/mes"], ["💼", "Adultos y negocios", "$1,200/mes"], ["💻", "En línea", "$950/mes"]], label: "Niveles, horarios *y precios*", say: "En tu página: niveles, horarios, precios y un botón para tomar una clase muestra." },
+      { type: "steps", title: "Inscripción *sin papeleo:*", steps: ["Examen de ubicación", "Elige horario", "Aparta con WhatsApp", "¡A clase!"], say: "Hacen su examen de ubicación, eligen horario y apartan su lugar. Sin papeleo." },
+      { type: "cta", word: "INGLÉS", line: "y te muestro cómo quedaría tu escuela.", say: "Comenta INGLÉS y te muestro cómo quedaría la página de tu escuela." },
+    ],
+  },
+  {
+    id: "40-colegio", title: "Colegio privado", theme: "abogado", music: "calma",
+    caption: "Los papás comparan colegios en internet antes de visitarlos 🎓 Comenta COLEGIO.",
+    tags: "#colegio #escuelaprivada #inscripciones #educacion #preescolar #primaria",
+    scenes: [
+      { type: "hook", text: "Los papás *comparan colegios* en internet antes de visitar.", say: "Antes de visitar un colegio, los papás lo comparan en internet." },
+      { type: "list", title: "Lo que buscan:", items: [["🏫", "Instalaciones"], ["📚", "Modelo educativo"], ["🌎", "Inglés y actividades"], ["💲", "Colegiaturas e inscripción"]], say: "Buscan instalaciones, modelo educativo, inglés, actividades y cuánto cuesta." },
+      { type: "site", name: "Colegio Montealto", emoji: "🎓", tagline: "Preescolar, primaria y secundaria. Inscripciones abiertas.", cta: "Agendar visita", items: [["🧸", "Preescolar", "Ver"], ["✏️", "Primaria", "Ver"], ["🔬", "Secundaria", "Ver"], ["⚽", "Actividades", "Ver"]], label: "Una página *a la altura*", say: "Una página a la altura de tu colegio: cada nivel, galería de instalaciones y un botón para agendar visita." },
+      { type: "dashboard", title: "Mide tu *temporada de inscripción:*", kpis: [["Visitas agendadas", "48"], ["Solicitudes", "31"], ["Inscritos", "22"], ["Lista de espera", "6"]], bars: [5, 9, 14, 22, 31, 48], say: "Y llevas el control de visitas, solicitudes e inscritos durante la temporada. Los números son de ejemplo." },
+      { type: "cta", word: "COLEGIO", line: "y te propongo el sitio de tu escuela.", say: "Comenta COLEGIO y te propongo el sitio de tu escuela." },
+    ],
+  },
+  {
+    id: "41-industria", title: "Empresa industrial", theme: "industria",
+    caption: "Las empresas grandes también necesitan una página que venda 🏭 Comenta EMPRESA.",
+    tags: "#empresas #industria #manufactura #b2b #proveedores #negocios",
+    scenes: [
+      { type: "hook", text: "Tu empresa factura millones… *y tu página es de 2012.*", say: "Tu empresa factura millones… y tu página se ve como de dos mil doce." },
+      { type: "text", title: "Tu próximo cliente *te investiga antes* de llamarte.", body: "Compras, proveedores, licitaciones: todos revisan tu sitio.", say: "Tu próximo cliente te investiga antes de llamarte. Compras, proveedores y licitaciones: todos revisan tu sitio." },
+      { type: "split", left: { title: "Sitio viejo", items: ["No se ve en celular", "Info desactualizada", "Sin forma de cotizar"] }, right: { title: "Sitio nuevo", items: ["Rápido en celular", "Catálogo técnico", "Cotización en línea"] }, say: "Un sitio viejo no se ve bien en celular y no deja cotizar. Uno nuevo carga rápido, muestra tu catálogo técnico y recibe cotizaciones." },
+      { type: "dashboard", title: "Y un panel *a tu medida:*", kpis: [["Cotizaciones", "126"], ["Pedidos", "58"], ["Inventario", "OK"], ["Clientes", "340"]], bars: [40, 55, 48, 70, 82, 95], say: "Con el paquete Pro te hago herramientas a la medida: cotizaciones, pedidos o inventario." },
+      { type: "cta", word: "EMPRESA", line: "y agendamos una llamada.", say: "Comenta EMPRESA y agendamos una llamada para ver lo que necesitas." },
+    ],
+  },
+  {
+    id: "42-mudanzas", title: "Mudanzas y fletes", theme: "plano", music: "pop",
+    caption: "Cotiza mudanzas sin ir a ver cada casa 🚚 Comenta FLETE.",
+    tags: "#mudanzas #fletes #transporte #logistica #mudanza #servicios",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🚚", text: "¿Vas a ver cada casa *solo para cotizar* una mudanza?", say: "¿Vas a ver cada casa solo para poder cotizar una mudanza?" },
+      { type: "steps", title: "Que el cliente te diga *todo de una:*", steps: ["Origen y destino", "Qué muebles lleva", "Piso y elevador", "Fecha"], say: "Con un formulario en tu página, el cliente te dice todo de una vez: de dónde a dónde, qué muebles, en qué piso y la fecha." },
+      { type: "receipt", title: "SOLICITUD DE FLETE", lines: [["Origen: Col. Centro", "✓"], ["Destino: Col. Norte", "✓"], ["Recámara + sala + 20 cajas", "✓"], ["3er piso, sin elevador", "✓"]], total: "A COTIZAR", note: "Llega completo a tu WhatsApp", say: "Y te llega completo. Cotizas en dos minutos, sin vueltas." },
+      { type: "map", title: "Locales y *foráneas:*", pins: ["Centro", "Norte", "Otra ciudad"], say: "Sirve para mudanzas locales y foráneas, fletes y hasta logística para empresas." },
+      { type: "cta", word: "FLETE", line: "y te armo tu página con cotizador.", say: "Comenta FLETE y te armo tu página con cotizador." },
+    ],
+  },
+  {
+    id: "43-cafeteria", title: "Cafetería", theme: "cafe",
+    caption: "Tu cafetería, también en el celular de tus clientes ☕ Comenta CAFÉ.",
+    tags: "#cafeteria #cafe #coffeeshop #barista #desayunos #negociolocal",
+    scenes: [
+      { type: "hook", style: "type", text: "café bonito para trabajar", kicker: "Así buscan tu cafetería", say: "Así te buscan: café bonito para trabajar. Café con buen pan. Café cerca de mí." },
+      { type: "site", name: "Café Aurora", emoji: "☕", tagline: "Café de especialidad, pan artesanal y wifi.", cta: "Ver menú", items: [["☕", "Americano", "$45"], ["🥛", "Latte", "$60"], ["🥐", "Croissant", "$45"], ["🥪", "Bagel de la casa", "$95"]], label: "Menú *que antoja*", say: "Tu menú con fotos que antojan, tu horario, y si hay wifi y enchufes." },
+      { type: "tip", kicker: "Detalle que atrae", emoji: "💻", text: "Di si tienes *wifi, enchufes* y si aceptas mascotas.", say: "Un detalle que atrae mucha gente: di si tienes wifi, enchufes y si aceptas mascotas." },
+      { type: "text", title: "Y para *pedidos de oficina:*", body: "café y pan para juntas, con un mensaje.", say: "Y ofrece pedidos para oficinas: café y pan para juntas, con un solo mensaje." },
+      { type: "cta", word: "CAFÉ", line: "y te muestro cómo quedaría tu cafetería.", say: "Comenta CAFÉ y te muestro cómo quedaría tu cafetería en línea." },
+    ],
+  },
+  {
+    id: "44-fotografo", title: "Fotógrafo", theme: "marcadorNegro",
+    caption: "Tu portafolio merece más que un álbum de Facebook 📸 Comenta FOTO.",
+    tags: "#fotografo #fotografia #fotografodebodas #portafolio #sesionfotografica #creativos",
+    scenes: [
+      { type: "hook", style: "slam", text: "Tu talento / en un *álbum* / de Facebook?", say: "¿Todo tu talento guardado en un álbum de Facebook?" },
+      { type: "list", title: "Un portafolio *profesional:*", items: [["💍", "Bodas"], ["👶", "Newborn y familia"], ["🏢", "Producto y empresas"], ["🎓", "Graduaciones"]], say: "Un portafolio profesional, ordenado por tipo de sesión: bodas, familia, producto, graduaciones." },
+      { type: "price", name: "Tus paquetes", price: "Claros", items: ["Sesión básica", "Sesión + impresiones", "Boda completa"], say: "Con tus paquetes explicados, para que el cliente llegue sabiendo qué quiere." },
+      { type: "calendar", title: "Fechas *disponibles:*", day: "Junio", slots: ["Sáb 7", "Dom 8", "Sáb 14", "Sáb 21", "Dom 22", "Sáb 28"], pick: 3, say: "Y el calendario de fechas libres para que aparten la suya." },
+      { type: "cta", word: "FOTO", line: "y te armo tu portafolio en línea.", say: "Comenta FOTO y te armo tu portafolio en línea." },
+    ],
+  },
+];

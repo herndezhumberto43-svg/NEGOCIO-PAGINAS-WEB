@@ -1,0 +1,136 @@
+import type { VideoSpec } from "../engine/types";
+
+export const B: VideoSpec[] = [
+  {
+    id: "12-taqueria", title: "Taquería", theme: "taqueria",
+    caption: "Menú digital con QR para tu taquería 🌮 Que el cliente pida sin esperar la carta. Comenta TACOS.",
+    tags: "#taqueria #tacos #menudigital #codigoqr #comidamexicana #negociolocal",
+    scenes: [
+      { type: "hook", style: "slam", text: "¡Joven! / ¿Me pasa / el *menú*?", say: "¡Joven! ¿Me pasa el menú? ¿Cuántas veces al día escuchas eso?" },
+      { type: "split", left: { title: "Sin menú digital", items: ["Una carta para 10 mesas", "Precios tachados", "Pedidos mal anotados"] }, right: { title: "Con QR", items: ["Cada mesa ve el menú", "Precios al día", "Pedido para llevar por WhatsApp"] }, say: "Sin menú digital: una carta para diez mesas y precios tachados. Con un QR en cada mesa, todos ven el menú al momento, con precios al día." },
+      { type: "site", name: "Tacos El Güero", emoji: "🌮", tagline: "Pastor, suadero y campechanos. Abierto de 7 pm a 1 am.", cta: "Pedir para llevar", items: [["🌮", "Orden de pastor (5)", "$75"], ["🥩", "Suadero (5)", "$80"], ["🧅", "Campechano (5)", "$85"], ["🥤", "Agua de horchata", "$25"]], label: "Escanea y *pide*", say: "Escanean, ven el menú con fotos, y si es para llevar, el pedido te llega por WhatsApp." },
+      { type: "tip", kicker: "Tip taquero", emoji: "🌶️", text: "Pon el QR también *en la puerta:* te piden desde la fila.", say: "Tip taquero: pon el QR también en la puerta. Así te van pidiendo desde la fila." },
+      { type: "cta", word: "TACOS", line: "y te hago tu menú digital con QR.", say: "Comenta TACOS y te hago tu menú digital con QR." },
+    ],
+  },
+  {
+    id: "13-tiendita", title: "Tiendita de abarrotes", theme: "marcador",
+    caption: "La tiendita de la esquina también puede tener su app 🛒 Comenta TIENDA.",
+    tags: "#abarrotes #tiendita #tiendadelaesquina #ventasporwhatsapp #negociofamiliar #emprendedores",
+    scenes: [
+      { type: "hook", style: "marker", text: "¿Tu tiendita *con su propia app?* Sí se puede.", say: "¿Tu tiendita de la esquina con su propia app? Sí se puede, y te enseño cómo." },
+      { type: "notif", title: "Así te llegan los *pedidos:*", notifs: [["WhatsApp", "Pedido: 1 kg tortilla, 2 refrescos, 1 jabón"], ["WhatsApp", "Pedido: leche, huevo y pan · paso en 10 min"], ["WhatsApp", "¿Me lo aparta? Llego saliendo del trabajo"]], say: "Así te llegan los pedidos: el cliente arma su lista desde el celular y pasa por ella, o se la llevas." },
+      { type: "dashboard", title: "Y tú llevas el *control:*", kpis: [["Ventas de hoy", "$3,480"], ["Fiados", "$620"], ["Por agotarse", "5"], ["Pedidos", "18"]], bars: [3, 4, 3.5, 5, 4.2, 6, 7], say: "Y desde tu panel ves cuánto vendiste, quién te debe y qué productos se están acabando." },
+      { type: "list", title: "Lo que puedes *cambiar tú:*", items: [["💲", "Precios, con tu PIN"], ["📸", "Fotos de productos"], ["🚫", "Marcar como agotado"]], say: "Y tú mismo cambias precios, fotos o marcas algo como agotado, con tu PIN." },
+      { type: "cta", word: "TIENDA", line: "y te muestro una funcionando.", say: "Comenta TIENDA y te muestro una funcionando." },
+    ],
+  },
+  {
+    id: "14-gimnasio", title: "Gimnasio", theme: "gym",
+    caption: "Más socios, menos excusas 💪 La página que llena tu gimnasio. Comenta GYM.",
+    tags: "#gimnasio #gym #fitness #entrenadorpersonal #crossfit #negociofitness",
+    scenes: [
+      { type: "hook", style: "slam", text: "Más *socios.* / Menos *excusas.*", say: "Más socios. Menos excusas." },
+      { type: "text", title: "Enero llega y *todos buscan gym.*", body: "¿Te encuentran a ti o al de la otra cuadra?", say: "Cada enero todos buscan gimnasio en Google. ¿Te encuentran a ti, o al de la otra cuadra?" },
+      { type: "site", name: "Iron Gym", emoji: "🏋️", tagline: "Pesas, cardio y clases. Abierto de 5 am a 11 pm.", cta: "Clase de prueba gratis", items: [["💪", "Mensualidad", "$450"], ["🔥", "Clases de funcional", "Incluidas"], ["🧑‍🏫", "Entrenador personal", "$1,200"], ["📅", "Horario de clases", "Ver"]], label: "Precios *claros*", say: "Pon tus precios, tus horarios de clases y un botón para pedir clase de prueba." },
+      { type: "dashboard", title: "Mide tu *crecimiento:*", kpis: [["Socios activos", "212"], ["Nuevos este mes", "+34"], ["Clases prueba", "41"], ["Renovaciones", "88%"]], bars: [120, 140, 150, 165, 180, 212], say: "Y con el paquete Pro llevas el control de socios, pagos y renovaciones. Estos números son de ejemplo, los tuyos van ahí." },
+      { type: "cta", word: "GYM", line: "y te digo cómo llenar tu gimnasio.", say: "Comenta GYM y te digo cómo quedaría la página de tu gimnasio." },
+    ],
+  },
+  {
+    id: "15-abogado", title: "Abogado", theme: "abogado",
+    caption: "La gente busca abogado cuando ya tiene el problema. Que te encuentre a ti ⚖️ Comenta ASESORÍA.",
+    tags: "#abogado #despachojuridico #asesorialegal #derecho #abogados #profesionistas",
+    scenes: [
+      { type: "hook", text: "Nadie busca abogado *hasta que lo necesita.*", say: "Nadie busca abogado hasta que lo necesita. Y en ese momento, busca en Google." },
+      { type: "text", title: "Y elige al que le inspira *confianza.*", body: "Una página seria vale más que mil tarjetas.", say: "Y elige al que le inspira confianza. Una página seria vale más que mil tarjetas de presentación." },
+      { type: "site", name: "Morales & Asociados", emoji: "⚖️", tagline: "Derecho familiar, civil, laboral y mercantil.", cta: "Agendar asesoría", items: [["👨‍👩‍👧", "Divorcios y pensiones", ""], ["🏠", "Juicios civiles", ""], ["💼", "Despidos y demandas", ""], ["📑", "Contratos y empresas", ""]], label: "Tu despacho, *en línea*", say: "Tus áreas de práctica, tu experiencia, y un botón para agendar asesoría." },
+      { type: "list", title: "Lo que da *confianza:*", items: [["🎓", "Cédula y formación"], ["🏛️", "Años de experiencia"], ["🔒", "Confidencialidad"], ["📞", "Primera consulta clara"]], say: "Lo que más da confianza: tu cédula, tus años de experiencia, la confidencialidad y que la primera consulta sea clara." },
+      { type: "cta", word: "ASESORÍA", line: "y te propongo una página para tu despacho.", say: "Comenta ASESORÍA y te propongo una página para tu despacho." },
+    ],
+  },
+  {
+    id: "16-contador", title: "Contador", theme: "contador",
+    caption: "Contador: tus clientes ya te buscan en Google. ¿Te encuentran? 📊 Comenta CONTADOR.",
+    tags: "#contador #contabilidad #sat #declaraciones #despachocontable #pymes",
+    scenes: [
+      { type: "hook", style: "type", text: "contador cerca de mí", kicker: "Temporada de declaraciones", say: "Temporada de declaraciones. Miles de personas escriben: contador cerca de mí." },
+      { type: "search", query: "contador cerca de mí", results: [["Despacho Fiscal Ruiz", "Abierto · 900 m", "4.9"], ["Contadores Unidos", "Abierto · 1.4 km", "4.5"]], missing: "Tu despacho", say: "Salen otros despachos con reseñas y teléfono. El tuyo, ni aparece." },
+      { type: "receipt", title: "SERVICIOS", lines: [["Declaración anual", "✓"], ["Contabilidad mensual", "✓"], ["Alta en el SAT", "✓"], ["Facturación", "✓"]], total: "PRECIO CLARO", note: "Pon tus precios base y evita mil preguntas", say: "En tu página pones tus servicios con precio base: declaración anual, contabilidad mensual, alta en el SAT. Así llegan clientes que ya saben cuánto cuesta." },
+      { type: "steps", title: "Cliente nuevo en *4 pasos:*", steps: ["Te encuentra en Google", "Ve tus servicios", "Te manda *WhatsApp*", "Te envía sus documentos"], say: "Te encuentra, ve tus servicios, te escribe por WhatsApp y te manda sus documentos. Sin vueltas." },
+      { type: "cta", word: "CONTADOR", line: "y te digo cuánto costaría la tuya.", say: "Comenta CONTADOR y te digo cuánto costaría la tuya." },
+    ],
+  },
+  {
+    id: "17-veterinaria", title: "Veterinaria", theme: "veterinaria",
+    caption: "Cuando una mascota se enferma, el dueño busca rápido 🐶 Que te encuentre a ti. Comenta HUELLITA.",
+    tags: "#veterinaria #veterinario #mascotas #perros #gatos #esteticacanina",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🐶", text: "Cuando un perrito se enferma, *nadie espera.*", say: "Cuando un perrito se enferma, nadie espera. El dueño busca la veterinaria más cercana, ya." },
+      { type: "site", name: "Vet Huellitas", emoji: "🐾", tagline: "Consulta, vacunas, estética canina y urgencias.", cta: "Agendar consulta", items: [["🩺", "Consulta general", "$350"], ["💉", "Vacuna", "$250"], ["🛁", "Baño y corte", "Desde $200"], ["🚨", "Urgencias", "Llamar"]], label: "Todo en *un vistazo*", say: "En tu página ve tus servicios, precios y un botón de urgencias que te llama directo." },
+      { type: "calendar", title: "Agenda el baño *sin llamar:*", day: "Jueves 18", slots: ["9:00", "10:00", "11:00", "12:00", "15:00", "16:00"], pick: 2, say: "Y para estética o vacunas, el dueño aparta su horario desde el celular." },
+      { type: "notif", title: "Clientes que *regresan:*", notifs: [["WhatsApp", "Recordatorio: a Firulais le toca su vacuna 🐶"], ["WhatsApp", "Michi ya está listo para recoger 🐱"]], say: "Y con recordatorios de vacunas por WhatsApp, tus clientes regresan solos." },
+      { type: "cta", word: "HUELLITA", line: "y te muestro cómo quedaría tu veterinaria.", say: "Comenta HUELLITA y te muestro cómo quedaría la página de tu veterinaria." },
+    ],
+  },
+  {
+    id: "18-taller-mecanico", title: "Taller mecánico", theme: "taller",
+    caption: "¿Cuánto por el afinado? La pregunta que te hacen 30 veces al día 🔧 Comenta TALLER.",
+    tags: "#tallermecanico #mecanico #autos #afinacion #servicioautomotriz #negocios",
+    scenes: [
+      { type: "hook", style: "slam", text: "¿Cuánto por / el *afinado?*", say: "¿Cuánto por el afinado? ¿Cuántas veces al día te preguntan eso?" },
+      { type: "chat", name: "Cliente", msgs: [["c", "Buenas, ¿cuánto el afinado?"], ["c", "Es un Aveo 2015"], ["c", "¿Y los frenos?"], ["c", "¿Abren el sábado?"], ["c", "¿Dónde están?"]], say: "Cuánto el afinado, cuánto los frenos, si abren el sábado, dónde están… y tú con las manos llenas de grasa." },
+      { type: "site", name: "Taller El Tornillo", emoji: "🔧", tagline: "Mecánica general, frenos, suspensión y diagnóstico.", cta: "Agendar servicio", items: [["🛠️", "Afinación menor", "Precio base"], ["🛑", "Cambio de balatas", "Precio base"], ["🛢️", "Cambio de aceite", "Precio base"], ["💻", "Diagnóstico por computadora", "Precio base"]], label: "Precios base *a la vista*", say: "Pon tus precios base en tu página, tu horario y tu ubicación. El cliente llega sabiendo a qué va." },
+      { type: "tip", kicker: "Tip de taller", emoji: "📸", text: "Sube fotos del *antes y después* de cada reparación.", say: "Tip: sube fotos del antes y después de tus reparaciones. Eso da más confianza que cualquier anuncio." },
+      { type: "cta", word: "TALLER", line: "y te armo la página de tu taller.", say: "Comenta TALLER y te armo la página de tu taller." },
+    ],
+  },
+  {
+    id: "19-constructora", title: "Constructora", theme: "plano",
+    caption: "Las constructoras grandes no ganan contratos con fotos de WhatsApp 🏗️ Comenta OBRA.",
+    tags: "#constructora #construccion #arquitectura #obra #ingenieriacivil #empresas",
+    scenes: [
+      { type: "hook", text: "Un contrato grande *no se gana* con fotos de WhatsApp.", say: "Un contrato grande no se gana mandando fotos por WhatsApp." },
+      { type: "list", title: "El cliente *corporativo revisa:*", items: [["📐", "Portafolio de obras"], ["🏅", "Certificaciones y permisos"], ["👷", "Equipo y maquinaria"], ["📄", "Cómo pedir cotización"]], say: "Un cliente serio revisa tu portafolio, tus certificaciones, tu equipo y qué tan fácil es pedirte una cotización." },
+      { type: "site", name: "Grupo Cimiento", emoji: "🏗️", tagline: "Obra civil, naves industriales y vivienda.", cta: "Solicitar cotización", items: [["🏭", "Naves industriales", "Ver obras"], ["🏢", "Edificios comerciales", "Ver obras"], ["🏘️", "Desarrollos de vivienda", "Ver obras"], ["🛣️", "Obra pública", "Ver obras"]], label: "Portafolio *profesional*", say: "Tu página es tu carta de presentación: cada obra con fotos, ubicación y lo que se hizo." },
+      { type: "steps", title: "Cotizaciones que *llegan filtradas:*", steps: ["Tipo de obra", "Metros cuadrados", "Ubicación y fecha", "Llega a tu equipo"], say: "Y el formulario de cotización pide tipo de obra, metros y ubicación. Te llegan solicitudes filtradas, no curiosos." },
+      { type: "cta", word: "OBRA", line: "y te propongo el sitio de tu constructora.", say: "Comenta OBRA y te propongo el sitio de tu constructora." },
+    ],
+  },
+  {
+    id: "20-inmobiliaria", title: "Inmobiliaria", theme: "inmobiliaria",
+    caption: "Tus propiedades merecen más que una publicación que se pierde 🏡 Comenta CASA.",
+    tags: "#inmobiliaria #bienesraices #casasenventa #asesorinmobiliario #rentas #realestate",
+    scenes: [
+      { type: "hook", text: "Tus propiedades se pierden *entre publicaciones.*", say: "Publicas una casa en redes y a los dos días ya nadie la ve." },
+      { type: "site", name: "Hogar Ideal", emoji: "🏡", tagline: "Casas y departamentos en venta y renta.", cta: "Ver propiedades", items: [["🏠", "Casa 3 rec · Norte", "$2.4 M"], ["🏢", "Depa 2 rec · Centro", "$9,500/mes"], ["🌳", "Terreno 300 m²", "$850 mil"], ["🏖️", "Casa de playa", "$3.1 M"]], label: "Tu catálogo *siempre visible*", say: "En tu página, todas tus propiedades quedan a la vista, con fotos, precio y ubicación." },
+      { type: "map", title: "Que vean *dónde está:*", pins: ["Casa Norte", "Depa Centro", "Terreno", "Casa Playa"], say: "Con un mapa para que el cliente vea dónde está cada propiedad." },
+      { type: "chat", name: "Interesado", msgs: [["c", "Hola, vi la casa de 3 recámaras en el norte 🏠"], ["c", "¿Se puede con crédito?"], ["n", "¡Claro! ¿Le parece visitarla el sábado?"], ["c", "Perfecto 🙌"]], say: "Y el interesado te escribe ya sabiendo qué casa quiere. Tú solo agendas la visita." },
+      { type: "cta", word: "CASA", line: "y te muestro cómo quedaría tu catálogo.", say: "Comenta CASA y te muestro cómo quedaría tu catálogo de propiedades." },
+    ],
+  },
+  {
+    id: "21-mariscos", title: "Mariscos", theme: "mariscos",
+    caption: "Viernes de mariscos y tu menú es una foto borrosa 🦐 Comenta MARISCOS.",
+    tags: "#mariscos #marisqueria #ceviche #cocteldecamaron #restaurante #comidadelmar",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🦐", text: "Viernes de mariscos… y tu menú es *una foto borrosa.*", say: "Viernes de mariscos, todos con antojo… y tu menú es una foto borrosa en el WhatsApp." },
+      { type: "site", name: "El Muelle", emoji: "🐟", tagline: "Mariscos frescos todos los días. Pedidos y reservaciones.", cta: "Pedir a domicilio", items: [["🦐", "Coctel de camarón", "$160"], ["🐟", "Filete empanizado", "$180"], ["🍋", "Ceviche de pescado", "$140"], ["🦀", "Tostada de jaiba", "$70"]], label: "Un menú que *da hambre*", say: "Imagina tu menú con fotos, precios y un botón para pedir a domicilio." },
+      { type: "split", left: { title: "Foto del menú", items: ["Se ve borrosa", "Precios viejos", "No sale en Google"] }, right: { title: "Página", items: ["Fotos que antojan", "Precios al día", "Te encuentran en Google"] }, say: "Una foto del menú se ve borrosa y con precios viejos. Una página antoja, se actualiza y te encuentran en Google." },
+      { type: "phone", src: "capturas/carnitas.jpg", h: 6000, label: "Así se ve *una real*", say: "Así se ve una página real que hice para un restaurante: menú, pedidos y reservaciones." },
+      { type: "cta", word: "MARISCOS", line: "y te hago tu menú en línea.", say: "Comenta MARISCOS y te hago tu menú en línea." },
+    ],
+  },
+  {
+    id: "22-panaderia", title: "Panadería", theme: "panaderia",
+    caption: "El pan se acaba temprano. Que tus clientes lo aparten antes 🥐 Comenta PAN.",
+    tags: "#panaderia #pandulce #pasteleria #conchas #negociolocal #emprendedores",
+    scenes: [
+      { type: "hook", text: "Las conchas *se acaban* a las 6. Y el cliente llega a las 7.", say: "Las conchas se acaban a las seis. Y tu cliente llega a las siete." },
+      { type: "chat", name: "Doña Lupita", msgs: [["c", "¿Me aparta 6 conchas y 4 cuernitos? 🥐"], ["n", "¡Claro! ¿A qué hora pasa?"], ["c", "Saliendo del trabajo, como 7"], ["n", "Listo, quedan apartados 🙌"]], say: "Con tu página, el cliente aparta su pan desde el celular y pasa por él." },
+      { type: "site", name: "Panadería La Espiga", emoji: "🥖", tagline: "Pan dulce, bolillo y pasteles por encargo.", cta: "Apartar pan", items: [["🍞", "Concha", "$12"], ["🥐", "Cuernito", "$12"], ["🥖", "Bolillo", "$3"], ["🎂", "Pastel por encargo", "Cotiza"]], label: "Tu vitrina *en línea*", say: "Tu vitrina en línea: precios, pasteles por encargo y un botón para apartar." },
+      { type: "tip", kicker: "Idea", emoji: "🔔", text: "Avisa por WhatsApp: *“Ya salió el pan calientito”.*", say: "Y una idea que funciona: avisa por WhatsApp a tus clientes cuando sale el pan calientito." },
+      { type: "cta", word: "PAN", line: "y te muestro cómo apartar pedidos en línea.", say: "Comenta PAN y te muestro cómo quedaría la tuya." },
+    ],
+  },
+];

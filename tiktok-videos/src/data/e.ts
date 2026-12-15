@@ -1,0 +1,138 @@
+import type { VideoSpec } from "../engine/types";
+
+export const E: VideoSpec[] = [
+  {
+    id: "45-antes-despues", title: "Antes y después", theme: "wagner",
+    caption: "El mismo negocio, antes y después de tener página 🔥 Comenta CAMBIO.",
+    tags: "#antesydespues #paginaweb #negocios #emprendedores #marketingdigital #transformacion",
+    scenes: [
+      { type: "hook", style: "box", text: "El mismo negocio. *Antes y después.*", say: "El mismo negocio, antes y después de tener su página." },
+      { type: "split", left: { title: "Antes", items: ["Solo por recomendación", "Mil preguntas por WhatsApp", "No sale en Google"] }, right: { title: "Después", items: ["Clientes nuevos de Google", "Precios y menú a la vista", "Pedidos completos"] }, say: "Antes: solo clientes por recomendación, mil preguntas repetidas y no salía en Google. Después: clientes nuevos que lo encuentran, precios a la vista y pedidos completos." },
+      { type: "phone", src: "capturas/fuoco.jpg", h: 6000, label: "Así se ve *el después*", say: "Así se ve el después: su menú, sus precios y un botón para pedir." },
+      { type: "text", title: "No es magia, es *estar donde te buscan.*", say: "No es magia. Es estar donde tus clientes ya te están buscando." },
+      { type: "cta", word: "CAMBIO", line: "y te digo cómo sería el después de tu negocio.", say: "Comenta CAMBIO y te digo cómo sería el después de tu negocio." },
+    ],
+  },
+  {
+    id: "46-misma-pregunta", title: "La misma pregunta 30 veces", theme: "limpio",
+    caption: "¿Cuánto cuesta? ¿Dónde están? ¿A qué hora abren? Que tu página conteste por ti 💬 Comenta YA.",
+    tags: "#whatsappbusiness #atencionalcliente #negocios #emprendedores #paginaweb #ventas",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "😩", text: "¿Contestas *la misma pregunta* 30 veces al día?", say: "¿Contestas la misma pregunta treinta veces al día?" },
+      { type: "chat", name: "Clientes", msgs: [["c", "¿Precio?"], ["c", "¿Dónde están?"], ["c", "¿A qué hora abren?"], ["c", "¿Precio?"], ["c", "¿Hacen envíos?"], ["c", "¿Precio? 😅"]], say: "Precio. Dónde están. A qué hora abren. Precio. Hacen envíos. Precio otra vez." },
+      { type: "list", title: "Tu página *contesta sola:*", items: [["💲", "Precios"], ["📍", "Ubicación"], ["🕐", "Horario"], ["🚚", "Envíos"]], say: "Tu página contesta todo eso sola: precios, ubicación, horario y envíos." },
+      { type: "chat", name: "Cliente", msgs: [["c", "Hola, vi su página 👋"], ["c", "Quiero el paquete 2 para el sábado"], ["n", "¡Perfecto! Queda apartado ✅"]], say: "Y el cliente que te escribe ya viene decidido. Solo cierras la venta." },
+      { type: "cta", word: "YA", line: "y te digo cómo dejar de contestar lo mismo.", say: "Comenta YA y te digo cómo dejar de contestar lo mismo todo el día." },
+    ],
+  },
+  {
+    id: "47-quiz-necesitas-pagina", title: "¿Necesitas página?", theme: "fiesta",
+    caption: "3 preguntas para saber si tu negocio necesita página. ¿Cuántas contestaste que sí? 👇",
+    tags: "#quiz #emprendedores #negocios #paginaweb #marketingdigital #pymes",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🤔", text: "¿Tu negocio *necesita página?* Contesta 3 preguntas.", say: "¿Tu negocio necesita página web? Contesta estas tres preguntas." },
+      { type: "quiz", question: "¿Te preguntan precios por WhatsApp todos los días?", options: ["Sí, todo el día", "A veces", "Nunca"], answer: 0, say: "Uno: ¿te preguntan precios por WhatsApp todos los días? Si dijiste que sí, ya llevas una." },
+      { type: "quiz", question: "Si buscan tu giro en Google, ¿sales tú?", options: ["Sí, arriba", "No sé", "No salgo"], answer: 2, say: "Dos: si alguien busca tu giro en Google, ¿sales tú? Si no sabes o no sales, van dos." },
+      { type: "quiz", question: "¿Quieres clientes de fuera de tu colonia?", options: ["¡Claro!", "Me da igual", "No"], answer: 0, say: "Tres: ¿quieres clientes de fuera de tu colonia? Si dijiste que claro, van tres." },
+      { type: "text", title: "Si dijiste *sí a 2 o más:*", body: "tu negocio ya necesita su página.", say: "Si dijiste que sí a dos o más, tu negocio ya necesita su página." },
+      { type: "cta", word: "1, 2 o 3", line: "¿cuántas contestaste? Y te digo por dónde empezar.", say: "Comenta cuántas contestaste y te digo por dónde empezar." },
+    ],
+  },
+  {
+    id: "48-costo-de-no-tener", title: "Cuánto cuesta NO tener página", theme: "contador",
+    caption: "Haz la cuenta: ¿cuánto te cuesta NO tener página? 🧮 Comenta CUENTA.",
+    tags: "#finanzas #emprendedores #negocios #ventas #paginaweb #pymes",
+    scenes: [
+      { type: "hook", style: "type", text: "¿Cuánto te cuesta NO tener página?", say: "¿Cuánto te cuesta no tener página web? Hagamos la cuenta." },
+      { type: "receipt", title: "EJEMPLO", lines: [["Clientes que no te encuentran", "2/semana"], ["Compra promedio", "$200"], ["Semanas al mes", "4"]], total: "$1,600/mes", note: "Pon tus propios números", say: "Un ejemplo: si por semana se te van solo dos clientes que no te encontraron, y cada uno compra doscientos pesos, son mil seiscientos pesos al mes." },
+      { type: "stat", value: 19200, prefix: "$", label: "En un año, *con ese ejemplo:*", sub: "Más de lo que cuesta tu página.", say: "En un año, con ese mismo ejemplo, son diecinueve mil doscientos pesos. Mucho más de lo que cuesta tu página." },
+      { type: "price", name: "Tu página", from: true, price: "$2,000", items: ["Pago único del paquete Básico", "Lista en 5 días"], say: "Y tu página empieza en dos mil pesos, pago único del paquete Básico." },
+      { type: "cta", word: "CUENTA", line: "y hacemos la cuenta con tus números.", say: "Comenta CUENTA y hacemos la cuenta con los números de tu negocio." },
+    ],
+  },
+  {
+    id: "49-proceso", title: "Cómo trabajo", theme: "tech",
+    caption: "Así de fácil es tener tu página conmigo, paso a paso 🚀 Comenta EMPEZAR.",
+    tags: "#comotrabajo #paginaweb #disenoweb #emprendedores #freelance #negocios",
+    scenes: [
+      { type: "hook", text: "¿Cómo se hace una página *si no sé nada* de computación?", say: "¿Cómo se hace una página web si no sé nada de computación? Así de fácil." },
+      { type: "steps", title: "Así trabajo:", steps: ["Me cuentas tu negocio", "Te cotizo *por escrito*", "Me mandas fotos y precios", "La hago y la revisamos", "*Te la entrego* y te enseño"], say: "Uno: me cuentas de tu negocio. Dos: te mando por escrito qué incluye, el precio y la fecha. Tres: me mandas fotos y precios. Cuatro: la hago y la revisamos juntos. Cinco: te la entrego y te enseño a usarla." },
+      { type: "list", title: "Lo que necesito de ti:", items: [["📦", "Qué vendes y precios"], ["🕐", "Tu horario"], ["📍", "Tu dirección"], ["📸", "Fotos (o te ayudo)"]], say: "Lo único que necesito: qué vendes y sus precios, tu horario, tu dirección y fotos. Si no tienes buenas fotos, te ayudo a tomarlas." },
+      { type: "stat", value: 10, suffix: " días", label: "Lista en *máximo:*", sub: "De 5 a 10 días, según el paquete.", say: "Y en cinco a diez días, según el paquete, tu página ya está en línea." },
+      { type: "cta", word: "EMPEZAR", line: "y arrancamos con la tuya.", say: "Comenta EMPEZAR y arrancamos con la tuya." },
+    ],
+  },
+  {
+    id: "50-panel-pro", title: "Panel Pro", theme: "industria", music: "energia",
+    caption: "Ventas, inventario y fiados desde tu celular 📊 Comenta PANEL.",
+    tags: "#inventario #control #ventas #negocios #administracion #pymes",
+    scenes: [
+      { type: "hook", style: "slam", text: "¿Todavía / en la *libreta?*", say: "¿Todavía llevas las ventas y los fiados en la libreta?" },
+      { type: "split", left: { title: "Libreta", items: ["Cuentas que no cuadran", "Fiados olvidados", "No sabes qué se acaba"] }, right: { title: "Panel", items: ["Ventas del día al momento", "Quién te debe y cuánto", "Aviso de lo que se acaba"] }, say: "Con la libreta las cuentas no cuadran y se olvidan los fiados. Con el panel ves tus ventas al momento, quién te debe y qué se está acabando." },
+      { type: "dashboard", title: "Todo *en tu celular:*", kpis: [["Ventas hoy", "$5,240"], ["Fiados", "$1,180"], ["Productos", "312"], ["Por agotarse", "7"]], bars: [3, 3.5, 4, 3.8, 5, 6.2], say: "Así se ve: ventas del día, fiados, productos y lo que está por agotarse. Todo desde tu celular." },
+      { type: "price", name: "Paquete Pro", from: true, price: "$8,000", items: ["Página completa", "Panel a la medida", "Te enseño a usarlo"], say: "Va en el paquete Pro, desde ocho mil pesos, hecho a la medida de tu negocio." },
+      { type: "cta", word: "PANEL", line: "y te muestro uno funcionando.", say: "Comenta PANEL y te muestro uno funcionando." },
+    ],
+  },
+  {
+    id: "51-dominio", title: "Dominio propio", theme: "mapa",
+    caption: "tunegocio.com se ve más profesional que cualquier link raro 🌐 Comenta DOMINIO.",
+    tags: "#dominio #paginaweb #imagenprofesional #negocios #emprendedores #marca",
+    scenes: [
+      { type: "hook", style: "type", text: "tunegocio.com", kicker: "¿Qué da más confianza?", say: "¿Qué da más confianza? ¿Un link raro y largo… o tunegocio punto com?" },
+      { type: "split", left: { title: "Link raro", items: ["sitio-gratis.xyz/negocio123", "Difícil de recordar", "Parece poco serio"] }, right: { title: "Dominio propio", items: ["tunegocio.com", "Fácil de recordar", "Se ve profesional"] }, say: "Un link gratis es difícil de recordar y parece poco serio. Tu propio dominio se recuerda fácil y se ve profesional." },
+      { type: "list", title: "Úsalo en *todo:*", items: [["🪪", "Tarjetas"], ["🚚", "Rotulación de tu camioneta"], ["📱", "Tu perfil de redes"], ["🧾", "Tus notas y facturas"]], say: "Y lo pones en tus tarjetas, en tu camioneta, en tus redes y hasta en tus notas." },
+      { type: "price", name: "Dominio propio", price: "$300", items: ["Por año", "tunegocio.com o .com.mx"], say: "Tu dominio cuesta trescientos pesos al año." },
+      { type: "cta", word: "DOMINIO", line: "y te digo si el nombre de tu negocio está libre.", say: "Comenta DOMINIO y te digo si el nombre de tu negocio está disponible." },
+    ],
+  },
+  {
+    id: "52-carteles-redes", title: "Carteles para redes", theme: "pastel",
+    caption: "Tus publicaciones también pueden verse profesionales 🎨 Comenta DISEÑO.",
+    tags: "#diseñografico #redessociales #publicidad #negocios #marketing #emprendedoras",
+    scenes: [
+      { type: "hook", text: "¿Tus publicaciones se ven *como de otro negocio?*", say: "¿Tus publicaciones en redes se ven como si fueran de otro negocio cada vez?" },
+      { type: "list", title: "4 carteles *con tu estilo:*", items: [["🔥", "Tu promoción del mes"], ["🕐", "Horario y ubicación"], ["⭐", "Tu producto estrella"], ["🎉", "Fecha especial"]], say: "Te diseño cuatro carteles con tu estilo: tu promoción, tu horario, tu producto estrella y una fecha especial." },
+      { type: "tip", kicker: "Regla de oro", emoji: "🎨", text: "Mismos *colores y letra* en todo: así te reconocen.", say: "La regla de oro: usa siempre los mismos colores y el mismo tipo de letra. Así te reconocen al instante." },
+      { type: "price", name: "Solo carteles", price: "$600", items: ["4 diseños para tus redes", "Incluidos en el paquete Negocio"], say: "Los cuatro diseños cuestan seiscientos pesos, y vienen incluidos en el paquete Negocio." },
+      { type: "cta", word: "DISEÑO", line: "y te muestro ejemplos.", say: "Comenta DISEÑO y te muestro ejemplos." },
+    ],
+  },
+  {
+    id: "53-pov-entrega", title: "POV: entrego una página", theme: "wagner", music: "lofi",
+    caption: "Mi parte favorita: cuando el dueño ve su negocio en el celular por primera vez 🥹",
+    tags: "#pov #undiaconmigo #emprendedor #disenadorweb #freelance #negocios",
+    scenes: [
+      { type: "hook", style: "type", text: "POV: entrego una página web", say: "POV: hoy entrego una página web." },
+      { type: "steps", title: "El día *de la entrega:*", steps: ["Último repaso", "La publico", "Se la enseño al dueño", "*Su cara* 🥹"], say: "Último repaso, la publico, y se la enseño al dueño en su celular." },
+      { type: "phone", src: "capturas/carnitas.jpg", h: 6000, label: "“¿Esa es *mi* página?”", say: "¿Esa es mi página?, me pregunta. Sí, y ya te pueden encontrar." },
+      { type: "text", title: "Esa es *mi parte favorita.*", body: "Ver que su negocio ya se ve como se merece.", say: "Esa es mi parte favorita: ver que su negocio ya se ve como se merece." },
+      { type: "cta", word: "YO", line: "si quieres que el próximo sea el tuyo.", say: "Comenta YO si quieres que la próxima sea la tuya." },
+    ],
+  },
+  {
+    id: "54-mensualidad", title: "Mensualidad y cambios", theme: "salud", music: "pop",
+    caption: "¿Y si después quiero cambiar precios? Aquí te explico 🔧 Comenta CAMBIOS.",
+    tags: "#paginaweb #mantenimiento #soporte #negocios #emprendedores #preguntasfrecuentes",
+    scenes: [
+      { type: "hook", style: "stack", emoji: "🤔", text: "“¿Y si después quiero *cambiar mis precios?*”", say: "¿Y si después quiero cambiar mis precios? Me lo preguntan siempre." },
+      { type: "list", title: "Mientras la hacemos:", items: [["✏️", "*2 rondas* de cambios incluidas"]], say: "Mientras hacemos tu página, incluye dos rondas de cambios." },
+      { type: "price", name: "Mensualidad", price: "$400", items: ["Cambios de precios y fotos", "Promociones nuevas", "Soporte por WhatsApp"], say: "Después, con la mensualidad de cuatrocientos pesos, los cambios van incluidos: precios, fotos, promociones y soporte." },
+      { type: "price", name: "Sin mensualidad", price: "$150", items: ["Por cada cambio extra"], say: "Y si prefieres no pagar mensualidad, cada cambio extra cuesta ciento cincuenta pesos." },
+      { type: "text", title: "Y si tienes el *paquete Pro,*", body: "precios, fotos y agotados los cambias tú, con tu PIN.", say: "Y con el paquete Pro, los precios, fotos y agotados los cambias tú mismo con tu PIN." },
+      { type: "cta", word: "CAMBIOS", line: "y te explico qué te conviene más.", say: "Comenta CAMBIOS y te explico qué te conviene más." },
+    ],
+  },
+  {
+    id: "55-todos-los-negocios", title: "Del más pequeño al más grande", theme: "mercado",
+    caption: "Del puesto de la esquina a la empresa con 200 empleados: todos necesitan estar en internet 🙌 Comenta TU GIRO.",
+    tags: "#negocios #emprendedores #pymes #empresas #paginaweb #mexico",
+    scenes: [
+      { type: "hook", style: "slam", text: "Del puesto / de la esquina… / a la *empresa.*", say: "Del puesto de la esquina a la empresa con doscientos empleados." },
+      { type: "grid", title: "Todos *necesitan estar* en internet:", items: [["🌮", "Taquerías"], ["🦷", "Dentistas"], ["📚", "Maestros"], ["☀️", "Solares"], ["💧", "Purificadoras"], ["🪴", "Viveros"], ["🏗️", "Constructoras"], ["⚖️", "Abogados"], ["🐶", "Veterinarias"]], say: "Taquerías, dentistas, maestros, empresas solares, purificadoras, viveros, constructoras, abogados, veterinarias… todos necesitan estar en internet." },
+      { type: "list", title: "Cada uno, *a su medida:*", items: [["🛒", "Pequeño: página y WhatsApp"], ["🏪", "Mediano: catálogo y Google Maps"], ["🏭", "Grande: herramientas a la medida"]], say: "Y cada uno a su medida: al pequeño, una página con WhatsApp; al mediano, catálogo y Google Maps; al grande, herramientas a la medida." },
+      { type: "text", title: "Y no importa *dónde estés.*", body: "Trabajo con negocios de todo México, por WhatsApp.", say: "Y no importa en qué ciudad estés: trabajo con negocios de todo México, todo por WhatsApp." },
+      { type: "cta", word: "TU GIRO", line: "y te digo cómo quedaría la página de tu negocio.", say: "Comenta tu giro y te digo cómo quedaría la página de tu negocio." },
+    ],
+  },
+];
